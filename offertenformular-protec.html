@@ -2100,12 +2100,14 @@ function summaryText(){
   if($("#firma").value)L.push("Firma/Verwaltung: "+$("#firma").value+($("#funktion").value?" ("+$("#funktion").value+")":""));
   L.push("");
   selectedSubs().forEach(function(item){
+    var p=priceOf(item);
     L.push(item.svc.name+" – "+item.sub.name);
     answerLines(item).forEach(function(l){L.push("  "+l)});
-    L.push("  Preisrahmen (unverbindlich): "+priceText(priceOf(item)));
+    if(p&&p.note)L.push("  Hinweis: "+p.note);
     L.push("");
   });
-  totalLines().forEach(function(l){L.push(l.label+": "+l.text)});
+  /* Preisrahmen nur einmal, als Total – nicht nochmals pro Arbeit. */
+  L.push("Preisrahmen (unverbindlich): "+preisrahmenText());
   L.push("");
   if(state.single.wunschtermin)L.push("Wunschtermin: "+state.single.wunschtermin+($("#wunschdatum").value?" "+$("#wunschdatum").value:""));
   besichtigungLines().forEach(function(l){L.push(l)});
@@ -2166,14 +2168,24 @@ function structuredFields(){
   add("Bevorzugte Kontaktart",state.single.kontaktart);
   add("Am besten erreichbar",(state.multi.erreichbar||[]).join(", "));
   add("Genaue Uhrzeit erreichbar",$("#erreichbarZeit").value);
-  selectedSubs().forEach(function(item,i){
-    var n=i+1,p=priceOf(item);
-    add("Arbeit "+n,item.svc.name+" – "+item.sub.name);
-    add("Arbeit "+n+" – Preisrahmen",priceText(p)+(p&&p.note?" ("+p.note+")":""));
+  /* Links steht nur, was es ist (z. B. «Häufigkeit», «Wie viele Zimmer
+     hat die Wohnung?»), kein «Arbeit 1 – …». Der Preisrahmen steht nur
+     einmal zuoberst; hier bleibt nur sein Hinweis (z. B. was inbegriffen
+     ist). Nur bei mehreren Arbeiten kommt der Arbeitsname in Klammern
+     dazu, damit gleiche Bezeichnungen nicht doppelt vorkommen und
+     FormSubmit keine Angabe überschreibt. */
+  var items=selectedSubs(),subCounts={};
+  items.forEach(function(item){subCounts[item.sub.name]=(subCounts[item.sub.name]||0)+1});
+  items.forEach(function(item){
+    var p=priceOf(item);
+    var werk=subCounts[item.sub.name]>1?item.svc.name+" – "+item.sub.name:item.sub.name;
+    var suffix=items.length>1?" ("+werk+")":"";
+    add(werk,item.svc.name);
+    if(p&&p.note)add("Hinweis"+suffix,p.note);
     answerLines(item).forEach(function(l){
       var j=l.indexOf(": ");
-      if(j>0)add("Arbeit "+n+" – "+l.slice(0,j),l.slice(j+2));
-      else add("Arbeit "+n+" – Angabe",l);
+      if(j>0)add(l.slice(0,j)+suffix,l.slice(j+2));
+      else add("Angabe"+suffix,l);
     });
   });
   $$("#descWrap textarea").forEach(function(t){
