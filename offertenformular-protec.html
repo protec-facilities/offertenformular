@@ -340,7 +340,7 @@ aside.summary .hint{color:var(--muted);font-size:.85rem;line-height:1.45;margin:
      Klassischer Formular-POST statt AJAX, weil FormSubmit die automatische
      Bestätigungs-Mail (_autoresponse) und Datei-Anhänge nur so unterstützt;
      reCAPTCHA bleibt deshalb aktiv (kein _captcha=false). -->
-<form id="fsForm" method="POST" action="https://formsubmit.co/info@protec-facilities.ch"
+<form id="fsForm" method="POST" action="https://script.google.com/macros/s/AKfycbxlpubB5_iClxOUuoQjWqkErWxmb5oOqCIJcNdRJh7uZ77vQ-OiHIhXLUpf_oGQOR3hrw/exec"
       enctype="multipart/form-data" class="hidden" aria-hidden="true"></form>
 
 <script>
@@ -2257,7 +2257,13 @@ function submitViaFormSubmit(){
   $("#mobileNext").textContent="Wird gesendet …";
   $("#sendNote").innerHTML="<strong>Ihre Anfrage wird gesendet …</strong> "+
     "Danach kommen Sie hierher zurück und erhalten eine Bestätigungs-Mail. Bitte das Fenster nicht schliessen.";
-  form.submit();
+  var fd=new FormData(form);
+  fetch(form.action,{method:"POST",body:fd,mode:"no-cors"}).then(function(){
+    window.location.href=window.location.pathname+"?gesendet=1";
+  }).catch(function(){
+    $("#nextBtn").disabled=false;$("#mobileNext").disabled=false;
+    showErr("#err6","Senden hat nicht geklappt. Bitte nochmals versuchen oder uns anrufen: 044 597 25 55.");
+  });
   return true;
 }
 function next(){
