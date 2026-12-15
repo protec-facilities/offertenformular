@@ -2226,14 +2226,17 @@ function submitViaFormSubmit(){
   field("_replyto",$("#email").value.trim());
   field("_autoresponse",
     "Guten Tag "+name+"\n\n"+
-    "vielen Dank für Ihre Anfrage bei ProTec Facilities GmbH. Wir haben Ihre Angaben erhalten "+
+    "vielen Dank für Ihre Anfrage und Ihr Vertrauen in ProTec Facilities GmbH. "+
+    "Wir haben Ihre Angaben erhalten und freuen uns, dass Sie an uns gedacht haben.\n\n"+
     "Ihre Offertenanfrage-Nr.: "+auftrag+"\n"+
-    "Bitte nennen Sie diese Nummer, wenn Sie uns anrufen oder schreiben.\n\n"+
-    "und melden uns innert 1–2 Arbeitstagen mit Ihrer unverbindlichen Offerte.\n\n"+
-    "Ihr im Formular angezeigter unverbindlicher Preisrahmen: "+preisrahmenText()+"\n"+
-    "Verbindlich ist unsere schriftliche Offerte nach Prüfung Ihrer Angaben, Bilder, Videos, Pläne oder Besichtigung.\n\n"+
-    "Bei Fragen erreichen Sie uns unter 044 597 25 55 oder info@protec-facilities.ch.\n\n"+
-    "Freundliche Grüsse\nProTec Facilities GmbH\nZürichstrasse 3, 8306 Brüttisellen\n"+
+    "Bitte nennen Sie diese Nummer, wenn Sie uns anrufen oder schreiben, dann finden wir Ihre Anfrage sofort.\n\n"+
+    "Wichtig zum Preis: Der im Formular angezeigte Preisrahmen ("+preisrahmenText()+") ist nur eine unverbindliche Preisschätzung zur ersten Orientierung. "+
+    "Er ist noch keine Offerte und kein verbindlicher Preis.\n\n"+
+    "So geht es weiter: Wir prüfen Ihre Angaben, Bilder, Videos oder Pläne in Ruhe und melden uns innert 1–2 Arbeitstagen persönlich bei Ihnen mit Ihrer verbindlichen, schriftlichen Offerte. "+
+    "Falls nötig, vereinbaren wir vorher eine Besichtigung. Erst mit dieser Offerte entscheiden Sie in aller Ruhe, ob wir für Sie arbeiten dürfen – ganz ohne Verpflichtung.\n\n"+
+    "Bei Fragen oder wenn es eilt, erreichen Sie uns jederzeit unter 044 597 25 55 oder info@protec-facilities.ch.\n\n"+
+    "Nochmals herzlichen Dank für Ihr Vertrauen. Wir melden uns bald bei Ihnen.\n\n"+
+    "Freundliche Grüsse\nIhr Team der ProTec Facilities GmbH\nZürichstrasse 3, 8306 Brüttisellen\n"+
     "044 597 25 55 · www.protec-facilities.ch\n\n"+
     "Ihre Angaben im Überblick:");
   if(/^https?:$/.test(window.location.protocol))
