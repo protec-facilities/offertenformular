@@ -469,7 +469,8 @@ var SERVICES=[
   price:function(a){var fl=v(a,"flaeche");if(!fl)return null;
     var std=Math.max(2,fl/30+v(a,"baeder",1)*0.4);var z=v(a,"zustand",1);
     var f=lab(a,"haeufigkeit");var note="ca. "+std.toFixed(1).replace(".",",")+" Std. pro Einsatz à CHF 40–50";
-    if(f&&f!=="einmalig")note+=" · monatlich ca. "+CHF(std*40*z*v(a,"haeufigkeit",1))+"–"+CHF(std*50*z*v(a,"haeufigkeit",1)).replace("CHF ","");
+    if(f&&f!=="einmalig"){var fq=v(a,"haeufigkeit",1);
+      return range(std*40*z*fq,std*50*z*fq,"pro Monat",note+" · pro Einsatz ca. "+CHF(std*40*z)+"–"+CHF(std*50*z).replace("CHF ",""))}
     return range(std*40*z,std*50*z,"pro Einsatz",note)}},
  {id:"umzug",name:"Umzugs- und Endreinigung",
   note:"Küche inkl. Geräte sowie Fenster und Storen sind bei der Endreinigung standardmässig inbegriffen – dafür müssen Sie nichts extra auswählen.",
@@ -2218,6 +2219,7 @@ function submitViaFormSubmit(){
     (name?" – "+name:"")+" – Preisrahmen "+preisrahmenText();
   field("_subject",subject);
   field("_template","table");
+  field("_captcha","false");
   field("_replyto",$("#email").value.trim());
   field("_autoresponse",
     "Guten Tag "+name+"\n\n"+
@@ -2254,8 +2256,7 @@ function submitViaFormSubmit(){
   $("#nextBtn").textContent="Wird gesendet …";
   $("#mobileNext").textContent="Wird gesendet …";
   $("#sendNote").innerHTML="<strong>Ihre Anfrage wird gesendet …</strong> "+
-    "Es erscheint kurz eine Sicherheitsprüfung (reCAPTCHA) – danach kommen Sie hierher zurück und "+
-    "erhalten eine Bestätigungs-Mail. Bitte das Fenster nicht schliessen.";
+    "Danach kommen Sie hierher zurück und erhalten eine Bestätigungs-Mail. Bitte das Fenster nicht schliessen.";
   form.submit();
   return true;
 }
