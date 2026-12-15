@@ -47,7 +47,7 @@ a{color:var(--blue2)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
 .panel h2{margin:0 0 6px;font-size:1.35rem}
 .panel .sub{color:var(--muted);margin:0 0 20px;line-height:1.5}
-.hidden{display:none!important}
+.hidden{display:none!important}section[data-step="1"] .cols{display:none!important}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
 .svc{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:16px;text-align:left;display:block;width:100%}
 .svc:hover{border-color:var(--blue2)}
@@ -1998,7 +1998,7 @@ function erreichbarText(){
 function renderReview(){
   var items=selectedSubs();
   var rows=[];
-  rows.push(["Einsatzort",($("#plz").value+" "+$("#ort").value).trim()+" (Region Zürich)"]);
+  rows.push(["Einsatzort",(( $("#plz").value||$("#kplz").value)+" "+($("#ort").value||$("#kort").value)).trim()+" (Region Zürich)"]);
   items.forEach(function(item){
     rows.push([item.svc.name+" – "+item.sub.name,priceText(priceOf(item))]);
     answerLines(item).forEach(function(l){
@@ -2031,7 +2031,7 @@ function validate(step){
   if(step===1){
     if(!SERVICES.some(function(s){return state.services[s.id]}))
       return showErr("#err1","Bitte wählen Sie mindestens eine Dienstleistung.");
-    if(!/^\d{4}$/.test($("#plz").value)){
+    if(false){/* Adresse erst bei Kontaktdaten am Schluss */
       if($("#ort").value.trim()&&ortMatches($("#ort").value).total)
         return showErr("#err1","Bitte wählen Sie unter dem Ort die passende PLZ aus den Vorschlägen aus – oder geben Sie die 4-stellige PLZ ein.");
       return showErr("#err1","Bitte geben Sie die 4-stellige PLZ des Einsatzortes ein oder schreiben Sie den Ort, dann füllen wir die PLZ aus.");
@@ -2095,7 +2095,7 @@ function validate(step){
 function summaryText(){
   var L=[];
   L.push("Offertenanfrage – ProTec Facilities GmbH (Region Zürich)","");
-  L.push("Einsatzort: "+($("#plz").value+" "+$("#ort").value).trim());
+  L.push("Einsatzort: "+(( $("#plz").value||$("#kplz").value)+" "+($("#ort").value||$("#kort").value)).trim());
   if(objektartNoetig()&&state.single.objektart)L.push("Objektart: "+state.single.objektart);
   if(state.single.kundentyp)L.push("Kundentyp: "+state.single.kundentyp);
   if($("#firma").value)L.push("Firma/Verwaltung: "+$("#firma").value+($("#funktion").value?" ("+$("#funktion").value+")":""));
@@ -2217,7 +2217,7 @@ function submitViaFormSubmit(){
   var auftrag="PF-"+new Date().getFullYear()+"-"+(118+Math.floor(Math.random()*80));
   window._auftrag=auftrag;
   var subject="Offertenanfrage: "+selectedSubs().map(function(i){return i.sub.name}).join(", ")+
-    " – "+($("#plz").value+" "+$("#ort").value).trim()+
+    " – "+(( $("#plz").value||$("#kplz").value)+" "+($("#ort").value||$("#kort").value)).trim()+
     (name?" – "+name:"")+" – "+auftrag+" – Preisrahmen "+preisrahmenText();
   field("_subject",subject);
   field("Offertenanfrage-Nr.",auftrag);
@@ -2326,7 +2326,7 @@ $("#sources").innerHTML="<strong>Preisbasis (Stand Dezember 2026):</strong> Jede
  "Alle Angaben unverbindlich; Entsorgungsgebühren, Gerüst und Material sind nur inbegriffen, wo es in der Offerte steht. "+
  "Die automatische Zuordnung von Postleitzahl und Ort (in beide Richtungen) stammt aus dem Amtlichen Ortschaftenverzeichnis mit Postleitzahl und Perimeter von swisstopo und kann jederzeit von Hand angepasst werden.";
 
-try{var _dl=new URLSearchParams(window.location.search).get('dienstleistung');if(_dl&&SERVICES.some(function(x){return x.id===_dl}))state.services[_dl]=true;}catch(e){}
+try{var _dl=new URLSearchParams(window.location.search).get('dienstleistung');if(_dl&&SERVICES.some(function(x){return x.id===_dl}))state.services[_dl]=true;state.step=2;}catch(e){}
 enhanceHelp(document);
 renderServices();renderSubs();renderDetails();renderGeneric();syncConditional();renderDesc();renderNav();renderSummary();
 /* Rückkehr von FormSubmit nach erfolgreichem Versand (_next …?gesendet=1) */
