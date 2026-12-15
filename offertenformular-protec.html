@@ -2214,16 +2214,21 @@ function submitViaFormSubmit(){
     form.appendChild(input);return input;
   }
   var name=($("#vorname").value+" "+$("#nachname").value).trim();
+  var auftrag="PF-"+new Date().getFullYear()+"-"+(118+Math.floor(Math.random()*80));
+  window._auftrag=auftrag;
   var subject="Offertenanfrage: "+selectedSubs().map(function(i){return i.sub.name}).join(", ")+
     " – "+($("#plz").value+" "+$("#ort").value).trim()+
-    (name?" – "+name:"")+" – Preisrahmen "+preisrahmenText();
+    (name?" – "+name:"")+" – "+auftrag+" – Preisrahmen "+preisrahmenText();
   field("_subject",subject);
+  field("Offertenanfrage-Nr.",auftrag);
   field("_template","table");
   field("_captcha","false");
   field("_replyto",$("#email").value.trim());
   field("_autoresponse",
     "Guten Tag "+name+"\n\n"+
     "vielen Dank für Ihre Anfrage bei ProTec Facilities GmbH. Wir haben Ihre Angaben erhalten "+
+    "Ihre Offertenanfrage-Nr.: "+auftrag+"\n"+
+    "Bitte nennen Sie diese Nummer, wenn Sie uns anrufen oder schreiben.\n\n"+
     "und melden uns innert 1–2 Arbeitstagen mit Ihrer unverbindlichen Offerte.\n\n"+
     "Ihr im Formular angezeigter unverbindlicher Preisrahmen: "+preisrahmenText()+"\n"+
     "Verbindlich ist unsere schriftliche Offerte nach Prüfung Ihrer Angaben, Bilder, Videos, Pläne oder Besichtigung.\n\n"+
