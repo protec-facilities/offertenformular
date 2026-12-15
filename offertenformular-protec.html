@@ -2326,6 +2326,7 @@ $("#sources").innerHTML="<strong>Preisbasis (Stand Dezember 2026):</strong> Jede
  "Alle Angaben unverbindlich; Entsorgungsgebühren, Gerüst und Material sind nur inbegriffen, wo es in der Offerte steht. "+
  "Die automatische Zuordnung von Postleitzahl und Ort (in beide Richtungen) stammt aus dem Amtlichen Ortschaftenverzeichnis mit Postleitzahl und Perimeter von swisstopo und kann jederzeit von Hand angepasst werden.";
 
+try{var _dl=new URLSearchParams(window.location.search).get('dienstleistung');if(_dl&&SERVICES.some(function(x){return x.id===_dl}))state.services[_dl]=true;}catch(e){}
 enhanceHelp(document);
 renderServices();renderSubs();renderDetails();renderGeneric();syncConditional();renderDesc();renderNav();renderSummary();
 /* Rückkehr von FormSubmit nach erfolgreichem Versand (_next …?gesendet=1) */
