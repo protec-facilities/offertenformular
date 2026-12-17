@@ -47,7 +47,7 @@ a{color:var(--blue2)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
 .panel h2{margin:0 0 6px;font-size:1.35rem}
 .panel .sub{color:var(--muted);margin:0 0 20px;line-height:1.5}
-.hidden{display:none!important}section[data-step="1"] .cols{display:none!important}
+.hidden{display:none!important}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
 .svc{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:16px;text-align:left;display:block;width:100%}
 .svc:hover{border-color:var(--blue2)}
@@ -478,6 +478,8 @@ var SERVICES=[
    F("garantie","Abgabegarantie",O(["mit Abgabegarantie",1],["ohne Abgabegarantie",0.85],["weiss nicht – Beratung",1]),true),
    F("zimmer","Wie viele Zimmer hat die Wohnung?",ZIMMER,true),
    F("baeder","Bäder / WCs",BAEDER),
+   F("rollladen","Wie viele Rollladenstoren hat die Wohnung?",O(["keine",0],["1–5",3],["6–10",8],["11–20",15],["über 20",25]),true),
+   F("lamellen","Wie viele Lamellenstoren hat die Wohnung?",O(["keine",0],["1–5",3],["6–10",8],["11–20",15],["über 20",25]),true),
    F("moebliert","Ist die Wohnung leer oder möbliert?",O(["Leer",1],["Teilweise möbliert",1.05],["Komplett möbliert",1.10]),true),
    F("verschmutzung","Wie stark ist die Wohnung verschmutzt?",O(["Normal verschmutzt",1],["Mittelmässig verschmutzt",1.08],["Stark verschmutzt",1.18]),true),
    F("balkon","Balkon / Terrasse mitreinigen?",O(["kein Balkon",0],["Ja, bis 10 m²",8],["Ja, 11–25 m²",18],["Ja, über 25 m²",35])),
@@ -846,6 +848,8 @@ var HELP_SUB={
  "laube:anzahl":"Wie viele Lauben oder Pergolen sollen gepflegt werden?",
  "spezial:art":"Was ist passiert – Wasserschaden, Feuer bzw. Rauch, Sturm oder etwas anderes? Wählen Sie, was am ehesten zutrifft.",
  "unterhalt:zustand":"Ist die Wohnung möbliert? Dann reinigen wir um die Möbel herum und auf Wunsch auch die Oberflächen. «Leer» heisst: Es stehen keine Möbel in der Wohnung.",
+ "umzug:rollladen":"Rollladenstoren sind die Storen, die man mit einer Kurbel oder einem Gurt nach oben zieht, meist aus Aluminium oder Kunststoff mit breiten, festen Lamellen. Zählen Sie jeden Rollladen einzeln, zum Beispiel pro Fenster einen.",
+ "umzug:lamellen":"Lamellenstoren sind die Storen mit den feinen, verstellbaren Lamellen, die man kippen kann, damit mehr oder weniger Licht hereinkommt. Zählen Sie jede Lamellenstore einzeln, zum Beispiel pro Fenster eine. Wenn die Wohnung beide Arten hat, geben Sie bitte beide Zahlen an.",
  "umzug:moebliert":"Leer: In der Wohnung stehen keine Möbel mehr, alle Räume sind leer.\nTeilweise möbliert: Einzelne Möbel stehen noch, zum Beispiel ein Bett, ein Sofa oder ein paar Schränke – die meisten Räume sind aber leer.\nKomplett möbliert: Die Wohnung ist noch eingerichtet wie bewohnt, zum Beispiel mit Betten, Sofa, Tischen und Schränken in den Räumen.",
  "umzug:verschmutzung":"Normal verschmutzt: Übliche Spuren vom Wohnen, zum Beispiel Staub, leichte Kalkspuren im Bad und normaler Küchenschmutz.\nMittelmässig verschmutzt: Deutlich mehr Schmutz, zum Beispiel hartnäckiger Kalk im Bad, Fett an Küche und Backofen, Flecken auf den Böden oder eine Wohnung, die lange nicht gründlich gereinigt wurde.\nStark verschmutzt: Sehr hartnäckiger Schmutz, zum Beispiel dicke Kalk- und Fettablagerungen, Nikotinspuren in einer Raucherwohnung, viele Tierhaare und Tiergerüche oder Abfall und Reste in der Wohnung.",
  "innen:zustand":"Ist der Raum beim Streichen leer oder möbliert? Dann werden die Möbel abgedeckt und bei Bedarf verschoben.",
@@ -1998,7 +2002,7 @@ function erreichbarText(){
 function renderReview(){
   var items=selectedSubs();
   var rows=[];
-  rows.push(["Einsatzort",(( $("#plz").value||$("#kplz").value)+" "+($("#ort").value||$("#kort").value)).trim()+" (Region Zürich)"]);
+  rows.push(["Einsatzort",($("#plz").value+" "+$("#ort").value).trim()+" (Region Zürich)"]);
   items.forEach(function(item){
     rows.push([item.svc.name+" – "+item.sub.name,priceText(priceOf(item))]);
     answerLines(item).forEach(function(l){
@@ -2031,7 +2035,7 @@ function validate(step){
   if(step===1){
     if(!SERVICES.some(function(s){return state.services[s.id]}))
       return showErr("#err1","Bitte wählen Sie mindestens eine Dienstleistung.");
-    if(false){/* Adresse erst bei Kontaktdaten am Schluss */
+    if(!state.preselected&&!/^\d{4}$/.test($("#plz").value)){
       if($("#ort").value.trim()&&ortMatches($("#ort").value).total)
         return showErr("#err1","Bitte wählen Sie unter dem Ort die passende PLZ aus den Vorschlägen aus – oder geben Sie die 4-stellige PLZ ein.");
       return showErr("#err1","Bitte geben Sie die 4-stellige PLZ des Einsatzortes ein oder schreiben Sie den Ort, dann füllen wir die PLZ aus.");
@@ -2095,7 +2099,7 @@ function validate(step){
 function summaryText(){
   var L=[];
   L.push("Offertenanfrage – ProTec Facilities GmbH (Region Zürich)","");
-  L.push("Einsatzort: "+(( $("#plz").value||$("#kplz").value)+" "+($("#ort").value||$("#kort").value)).trim());
+  L.push("Einsatzort: "+($("#plz").value+" "+$("#ort").value).trim());
   if(objektartNoetig()&&state.single.objektart)L.push("Objektart: "+state.single.objektart);
   if(state.single.kundentyp)L.push("Kundentyp: "+state.single.kundentyp);
   if($("#firma").value)L.push("Firma/Verwaltung: "+$("#firma").value+($("#funktion").value?" ("+$("#funktion").value+")":""));
@@ -2217,7 +2221,7 @@ function submitViaFormSubmit(){
   var auftrag="PF-"+new Date().getFullYear()+"-"+(118+Math.floor(Math.random()*80));
   window._auftrag=auftrag;
   var subject="Offertenanfrage: "+selectedSubs().map(function(i){return i.sub.name}).join(", ")+
-    " – "+(( $("#plz").value||$("#kplz").value)+" "+($("#ort").value||$("#kort").value)).trim()+
+    " – "+($("#plz").value+" "+$("#ort").value).trim()+
     (name?" – "+name:"")+" – "+auftrag+" – Preisrahmen "+preisrahmenText();
   field("_subject",subject);
   field("Offertenanfrage-Nr.",auftrag);
@@ -2225,7 +2229,7 @@ function submitViaFormSubmit(){
   field("_captcha","false");
   field("_replyto",$("#email").value.trim());
   field("_autoresponse",
-    "Guten Tag "+name+"\n\n"+
+    "Guten Tag "+name+",\n\n"+
     "vielen Dank für Ihre Anfrage und Ihr Vertrauen in ProTec Facilities GmbH. "+
     "Wir haben Ihre Angaben erhalten und freuen uns, dass Sie an uns gedacht haben.\n\n"+
     "Ihre Offertenanfrage-Nr.: "+auftrag+"\n"+
@@ -2326,7 +2330,7 @@ $("#sources").innerHTML="<strong>Preisbasis (Stand Dezember 2026):</strong> Jede
  "Alle Angaben unverbindlich; Entsorgungsgebühren, Gerüst und Material sind nur inbegriffen, wo es in der Offerte steht. "+
  "Die automatische Zuordnung von Postleitzahl und Ort (in beide Richtungen) stammt aus dem Amtlichen Ortschaftenverzeichnis mit Postleitzahl und Perimeter von swisstopo und kann jederzeit von Hand angepasst werden.";
 
-try{var _dl=new URLSearchParams(window.location.search).get('dienstleistung')||new URLSearchParams((document.referrer.split('?')[1]||'')).get('dienstleistung');if(_dl&&SERVICES.some(function(x){return x.id===_dl})){state.services[_dl]=true;state.step=2;};}catch(e){}
+try{var _dl=new URLSearchParams(window.location.search).get('dienstleistung');if(_dl&&SERVICES.some(function(x){return x.id===_dl})){state.services[_dl]=true;state.step=2;state.preselected=true;}}catch(e){}
 enhanceHelp(document);
 renderServices();renderSubs();renderDetails();renderGeneric();syncConditional();renderDesc();renderNav();renderSummary();
 /* Rückkehr von FormSubmit nach erfolgreichem Versand (_next …?gesendet=1) */
