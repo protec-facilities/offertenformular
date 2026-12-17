@@ -2339,5 +2339,35 @@ if(/[?&]gesendet=1(?:&|$)/.test(window.location.search)){
   window.scrollTo({top:0});
 }
 </script>
+<style>
+  .embedded .mobile-bar{display:none!important}
+  .embedded .wrap{padding-bottom:28px}
+</style>
+<script>
+(function(){
+  var embedded=false;
+  try{ embedded = window.self!==window.top; }catch(e){ embedded=true; }
+  if(!embedded) return;
+  document.documentElement.classList.add("embedded");
+  document.body.classList.add("embedded");
+  var lastH=0;
+  function sendHeight(){
+    var h=Math.max(document.documentElement.scrollHeight,document.body?document.body.scrollHeight:0);
+    if(h&&h!==lastH){ lastH=h;
+      try{ window.parent.postMessage({type:"protecFormHeight",height:h},"https://www.protec-facilities.ch"); }catch(e){}
+      try{ window.parent.postMessage({type:"protecFormHeight",height:h},"https://protec-facilities.ch"); }catch(e){}
+    }
+  }
+  window.addEventListener("load",sendHeight);
+  window.addEventListener("resize",sendHeight);
+  if(window.ResizeObserver){
+    var ro=new ResizeObserver(function(){ sendHeight(); });
+    ro.observe(document.documentElement);
+    if(document.body) ro.observe(document.body);
+  }
+  setInterval(sendHeight,600);
+  sendHeight();
+})();
+</script>
 </body>
 </html>
