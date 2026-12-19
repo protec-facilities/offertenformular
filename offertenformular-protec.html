@@ -201,10 +201,10 @@ aside.summary .hint{color:var(--muted);font-size:.85rem;line-height:1.45;margin:
       <span><strong>ProTec Facilities GmbH</strong><small>Brüttisellen</small></span>
     </div>
     <span class="region">In der Region Zürich im Einsatz</span>
-    <h1>Offerte anfordern – mit Preisrahmen</h1>
+    <h1>Offerte anfordern: mit Preisrahmen</h1>
     <p>Wählen Sie eine oder mehrere Dienstleistungen, beantworten Sie ein paar Fragen mit konkreten Zahlen
-    und sehen Sie am Schluss Ihren unverbindlichen Preisrahmen. Den genauen Preis erhalten Sie mit unserer Offerte –
-    je nach Zustand, Verschmutzung und Aufwand vor Ort kann er abweichen.</p>
+    und sehen Sie am Schluss Ihren unverbindlichen Preisrahmen. Den genauen Preis erhalten Sie mit unserer Offerte.
+    Je nach Zustand, Verschmutzung und Aufwand vor Ort kann er abweichen.</p>
     <div class="trust">
       <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>Kostenlos &amp; unverbindlich</span>
       <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/></svg>Rückmeldung innert 1–2 Arbeitstagen</span>
@@ -214,7 +214,7 @@ aside.summary .hint{color:var(--muted);font-size:.85rem;line-height:1.45;margin:
   </header>
 
   <div class="sent-banner hidden" id="sentBanner" role="status">
-    <strong>Vielen Dank – Ihre Anfrage ist bei uns eingetroffen.</strong><br>
+    <strong>Vielen Dank. Ihre Anfrage ist bei uns eingetroffen.</strong><br>
     Sie erhalten eine Bestätigungs-Mail an Ihre E-Mail-Adresse (bitte auch im Spam-Ordner schauen).
     Wir melden uns innert 1–2 Arbeitstagen mit Ihrer unverbindlichen Offerte.
     Bei Fragen: <a href="tel:+41445972555">044 597 25 55</a> oder
@@ -228,17 +228,17 @@ aside.summary .hint{color:var(--muted);font-size:.85rem;line-height:1.45;margin:
     <main>
       <!-- Schritt 1 -->
       <section class="panel step-panel" data-step="1">
-        <h2 data-help="Wählen Sie eine oder mehrere Dienstleistungen aus – Mehrfachauswahl ist möglich, zum Beispiel Hauswartung und Gartenpflege zusammen. Im nächsten Schritt wählen Sie zu jeder Dienstleistung die genauen Arbeiten.">1. Dienstleistungen</h2>
-        <p class="sub">Mehrere Dienstleistungen können gleichzeitig gewählt werden, z. B. Hauswartung + Gartenpflege + Winterdienst. Tipp: Bei jeder Frage finden Sie ein kleines <strong>?</strong> – antippen, dann erklären wir genau, was wir wissen möchten.</p>
+        <h2 data-help="Wählen Sie eine oder mehrere Dienstleistungen aus. Mehrfachauswahl ist möglich, zum Beispiel Hauswartung und Gartenpflege zusammen. Im nächsten Schritt wählen Sie zu jeder Dienstleistung die genauen Arbeiten.">1. Dienstleistungen</h2>
+        <p class="sub">Mehrere Dienstleistungen können gleichzeitig gewählt werden, z. B. Hauswartung + Gartenpflege + Winterdienst. Tipp: Bei jeder Frage finden Sie ein kleines <strong>?</strong>: antippen, dann erklären wir genau, was wir wissen möchten.</p>
         <div class="grid" id="svcGrid"></div>
         <div style="height:20px"></div>
         <div class="cols">
-          <div class="field" data-help="Die Postleitzahl des Ortes, an dem wir arbeiten sollen – also die Objektadresse, nicht unbedingt Ihre Wohnadresse. Sobald Sie die vier Ziffern eingegeben haben, füllen wir den Ort daneben automatisch aus, zum Beispiel 8046 → Zürich. Umgekehrt geht es auch: Schreiben Sie den Ort, dann füllen wir die PLZ aus, zum Beispiel Brüttisellen → 8306.">
+          <div class="field" data-help="Die Postleitzahl des Ortes, an dem wir arbeiten sollen, also die Objektadresse, nicht unbedingt Ihre Wohnadresse. Sobald Sie die vier Ziffern eingegeben haben, füllen wir den Ort daneben automatisch aus, zum Beispiel 8046 → Zürich. Umgekehrt geht es auch: Schreiben Sie den Ort, dann füllen wir die PLZ aus, zum Beispiel Brüttisellen → 8306.">
             <label for="plz">PLZ des Einsatzortes <span class="req">*</span></label>
             <input type="text" id="plz" inputmode="numeric" maxlength="4" placeholder="z. B. 8306">
-            <div class="help" id="plzHelp">Einsatzgebiet: Region Zürich (Stadt Zürich und Umgebung, ca. 30 km). PLZ eingeben, Ort kommt automatisch – oder Ort schreiben, PLZ kommt automatisch.</div>
+            <div class="help" id="plzHelp">Einsatzgebiet: Region Zürich (Stadt Zürich und Umgebung, ca. 30 km). PLZ eingeben, Ort kommt automatisch, oder Ort schreiben, PLZ kommt automatisch.</div>
           </div>
-          <div class="field" data-help="Schreiben Sie den Ort, dann füllen wir die PLZ daneben automatisch aus, zum Beispiel Brüttisellen → 8306. Beim Tippen erscheinen Vorschläge mit PLZ zum Antippen – das hilft bei Orten mit mehreren Postleitzahlen wie Zürich. Falls Ihr Ortsteil anders heisst, können Sie den Ort einfach überschreiben.">
+          <div class="field" data-help="Schreiben Sie den Ort, dann füllen wir die PLZ daneben automatisch aus, zum Beispiel Brüttisellen → 8306. Beim Tippen erscheinen Vorschläge mit PLZ zum Antippen. Das hilft bei Orten mit mehreren Postleitzahlen wie Zürich. Falls Ihr Ortsteil anders heisst, können Sie den Ort einfach überschreiben.">
             <label for="ort">Ort</label>
             <input type="text" id="ort" placeholder="z. B. Brüttisellen" autocomplete="off">
             <div class="ort-suggest hidden" id="ortSuggest"></div>
@@ -268,8 +268,8 @@ aside.summary .hint{color:var(--muted);font-size:.85rem;line-height:1.45;margin:
       <section class="panel step-panel hidden" data-step="4">
         <h2 data-help="Hier ordnen wir Ihre Anfrage ein: Was für ein Objekt ist es, wer fragt an und wann soll es stattfinden? So können wir die Offerte richtig planen.">4. Objekt &amp; Zeitrahmen</h2>
         <p class="sub">Damit wir die Offerte richtig einordnen können.</p>
-        <div class="field" id="objektartRow" data-help="Was für ein Gebäude ist es – zum Beispiel eine Wohnung, eine ganze Liegenschaft oder ein Büro?"><span class="flabel">Was für ein Objekt ist es? <span class="req">*</span></span>
-          <div class="help hidden" id="objektartHelp" style="margin:0 0 8px">Für die Wohnungsleistung haben wir Zimmerzahl bzw. Wohnungsgrösse bereits – diese Angabe brauchen wir nur für die übrigen Arbeiten.</div>
+        <div class="field" id="objektartRow" data-help="Was für ein Gebäude ist es, zum Beispiel eine Wohnung, eine ganze Liegenschaft oder ein Büro?"><span class="flabel">Was für ein Objekt ist es? <span class="req">*</span></span>
+          <div class="help hidden" id="objektartHelp" style="margin:0 0 8px">Für die Wohnungsleistung haben wir Zimmerzahl bzw. Wohnungsgrösse bereits. Diese Angabe brauchen wir nur für die übrigen Arbeiten.</div>
           <div class="chips" data-single="objektart"></div></div>
         <div class="field" data-help="Fragen Sie als Privatperson an oder für eine Verwaltung, Firma oder Stockwerkeigentümergemeinschaft? Bei Verwaltungen und Firmen fragen wir zusätzlich nach Firma und Funktion, damit die Offerte an die richtige Stelle geht."><span class="flabel">Kundentyp <span class="req">*</span></span>
           <div class="chips" data-single="kundentyp"></div></div>
@@ -285,7 +285,7 @@ aside.summary .hint{color:var(--muted);font-size:.85rem;line-height:1.45;margin:
         <div class="field hidden" id="besichtigungFrage" data-help="Besichtigung heisst: Wir schauen uns das Objekt vor Ort an, bevor wir die verbindliche Offerte erstellen. Das ist kostenlos und unverbindlich. Wenn Sie unsicher sind, wählen Sie «Bitte beraten, ob nötig»."><span class="flabel">Sollen wir uns das Objekt vor der Offerte kostenlos vor Ort anschauen?</span>
           <div class="help" id="besichtigungHelpText" style="margin:0 0 8px"></div>
           <div class="chips" data-single="besichtigung"></div></div>
-        <div class="field hidden" id="besichtigungRow" data-help="An welchen Tageszeiten und Wochentagen würde Ihnen ein Besichtigungstermin passen? Mehrfachauswahl ist möglich – wir melden uns mit einem konkreten Vorschlag."><span class="flabel">Wann passt es Ihnen für die Besichtigung?</span>
+        <div class="field hidden" id="besichtigungRow" data-help="An welchen Tageszeiten und Wochentagen würde Ihnen ein Besichtigungstermin passen? Mehrfachauswahl ist möglich. Wir melden uns mit einem konkreten Vorschlag."><span class="flabel">Wann passt es Ihnen für die Besichtigung?</span>
           <div class="chips" data-multi="besichtigung_zeit"></div>
           <div style="height:8px"></div>
           <div class="chips" data-multi="besichtigung_tage"></div></div>
@@ -294,9 +294,9 @@ aside.summary .hint{color:var(--muted);font-size:.85rem;line-height:1.45;margin:
 
       <!-- Schritt 5 -->
       <section class="panel step-panel hidden" data-step="5">
-        <h2 data-help="Bilder, Videos, Pläne und eine kurze Beschreibung zeigen uns den Zustand und die betroffenen Stellen. Alles ist freiwillig – ohne Upload geht es auch, ausser wo wir eine Besichtigung als nötig vermerkt haben.">5. Bilder, Videos &amp; Beschreibung</h2>
-        <p class="sub">Bilder, Videos und Pläne helfen uns, Ihre Anfrage genauer einzuschätzen – bei vielen Arbeiten ersetzen sie eine Besichtigung. JPG, PNG, MP4/MOV oder PDF, max. 10 Dateien und <strong>total max. 10 MB</strong>. Bilder verkleinern wir automatisch für den Versand. Videos können wir nicht verkleinern – bitte kurz halten (Rundgang von 1–2 Minuten genügt) und wenn nötig in tieferer Qualität aufnehmen.</p>
-        <div class="upload" data-help="Laden Sie Bilder, Videos oder Pläne vom Objekt bzw. von den betroffenen Stellen hoch – mit dem Handy können Sie direkt fotografieren oder filmen. JPG, PNG, MP4/MOV oder PDF, maximal 10 Dateien und total maximal 10 MB. Bilder verkleinern wir automatisch, Videos nicht – diese bitte kurz halten. Die Dateien werden beim Absenden automatisch als Anhang mitgesendet, Sie müssen nichts selbst anhängen.">
+        <h2 data-help="Bilder, Videos, Pläne und eine kurze Beschreibung zeigen uns den Zustand und die betroffenen Stellen. Alles ist freiwillig. Ohne Upload geht es auch, ausser wo wir eine Besichtigung als nötig vermerkt haben.">5. Bilder, Videos &amp; Beschreibung</h2>
+        <p class="sub">Bilder, Videos und Pläne helfen uns, Ihre Anfrage genauer einzuschätzen: bei vielen Arbeiten ersetzen sie eine Besichtigung. JPG, PNG, MP4/MOV oder PDF, max. 10 Dateien und <strong>total max. 10 MB</strong>. Bilder verkleinern wir automatisch für den Versand. Videos können wir nicht verkleinern. Bitte kurz halten (Rundgang von 1–2 Minuten genügt) und wenn nötig in tieferer Qualität aufnehmen.</p>
+        <div class="upload" data-help="Laden Sie Bilder, Videos oder Pläne vom Objekt bzw. von den betroffenen Stellen hoch. Mit dem Handy können Sie direkt fotografieren oder filmen. JPG, PNG, MP4/MOV oder PDF, maximal 10 Dateien und total maximal 10 MB. Bilder verkleinern wir automatisch, Videos nicht. Diese bitte kurz halten. Die Dateien werden beim Absenden automatisch als Anhang mitgesendet, Sie müssen nichts selbst anhängen.">
           <strong>Bilder, Videos oder Pläne hochladen</strong><br>
           <span id="uploadHint">Mit dem Handy können Sie direkt fotografieren oder ein kurzes Video aufnehmen.</span><br>
           <input type="file" id="fileInput" accept="image/*,video/*,.pdf" multiple aria-label="Bilder, Videos oder Pläne auswählen">
@@ -319,7 +319,7 @@ aside.summary .hint{color:var(--muted);font-size:.85rem;line-height:1.45;margin:
         </div>
         <div class="field" data-help="Strasse und Hausnummer des Objekts, an dem wir arbeiten sollen. Falls die Rechnungsadresse anders ist, vermerken Sie das in Schritt 5 oder sagen Sie es uns bei der Rückmeldung."><label for="strasse">Strasse und Nr. (Objektadresse)</label><input type="text" id="strasse" autocomplete="street-address"></div>
         <div class="cols">
-          <div class="field" data-help="Postleitzahl Ihrer Adresse – der Ort daneben wird automatisch ausgefüllt, zum Beispiel 8046 → Zürich. Umgekehrt geht es auch: Schreiben Sie den Ort, dann füllen wir die PLZ aus, zum Beispiel Brüttisellen → 8306. Meist ist das dieselbe PLZ wie beim Einsatzort in Schritt 1, wir übernehmen sie von dort."><label for="kplz">PLZ <span class="req">*</span></label><input type="text" id="kplz" inputmode="numeric" maxlength="4" placeholder="z. B. 8306"></div>
+          <div class="field" data-help="Postleitzahl Ihrer Adresse. Der Ort daneben wird automatisch ausgefüllt, zum Beispiel 8046 → Zürich. Umgekehrt geht es auch: Schreiben Sie den Ort, dann füllen wir die PLZ aus, zum Beispiel Brüttisellen → 8306. Meist ist das dieselbe PLZ wie beim Einsatzort in Schritt 1, wir übernehmen sie von dort."><label for="kplz">PLZ <span class="req">*</span></label><input type="text" id="kplz" inputmode="numeric" maxlength="4" placeholder="z. B. 8306"></div>
           <div class="field" data-help="Schreiben Sie den Ort, dann füllen wir die PLZ daneben automatisch aus, zum Beispiel Brüttisellen → 8306. Beim Tippen erscheinen Vorschläge mit PLZ zum Antippen. Falls der Ort nicht stimmt, können Sie ihn einfach überschreiben."><label for="kort">Ort <span class="req">*</span></label><input type="text" id="kort" placeholder="z. B. Brüttisellen" autocomplete="off">
           <div class="ort-suggest hidden" id="kortSuggest"></div>
           <div class="help hidden" id="kortHelp"></div></div>
@@ -328,8 +328,8 @@ aside.summary .hint{color:var(--muted);font-size:.85rem;line-height:1.45;margin:
           <div class="field" data-help="Ihre Telefonnummer für Rückfragen und Terminabsprachen, am besten eine Handynummer. Wir rufen nur im Zusammenhang mit Ihrer Anfrage an."><label for="telefon">Telefon <span class="req">*</span></label><input type="tel" id="telefon" placeholder="07x xxx xx xx" autocomplete="tel"></div>
           <div class="field" data-help="An diese E-Mail-Adresse senden wir unsere Offerte. Bitte prüfen Sie die Schreibweise, damit sie sicher ankommt."><label for="email">E-Mail <span class="req">*</span></label><input type="email" id="email" autocomplete="email"></div>
         </div>
-        <div class="field" data-help="Wie sollen wir uns am liebsten bei Ihnen melden – per Telefon, E-Mail oder WhatsApp?"><span class="flabel">Bevorzugte Kontaktart</span><div class="chips" data-single="kontaktart"></div></div>
-        <div class="field" data-help="Zu welchen Tageszeiten erreichen wir Sie am besten – Morgen, Vormittag, Mittag, Nachmittag oder Abend? Mehrfachauswahl ist möglich. Darunter können Sie zusätzlich eine genaue Uhrzeit schreiben."><span class="flabel">Am besten erreichbar</span><div class="chips" data-multi="erreichbar"></div></div>
+        <div class="field" data-help="Wie sollen wir uns am liebsten bei Ihnen melden: per Telefon, E-Mail oder WhatsApp?"><span class="flabel">Bevorzugte Kontaktart</span><div class="chips" data-single="kontaktart"></div></div>
+        <div class="field" data-help="Zu welchen Tageszeiten erreichen wir Sie am besten: Morgen, Vormittag, Mittag, Nachmittag oder Abend? Mehrfachauswahl ist möglich. Darunter können Sie zusätzlich eine genaue Uhrzeit schreiben."><span class="flabel">Am besten erreichbar</span><div class="chips" data-multi="erreichbar"></div></div>
         <div class="field" data-help="Hier können Sie eine genaue Uhrzeit oder ein Zeitfenster schreiben, wann wir Sie am besten erreichen, zum Beispiel «ab 18:30 Uhr», «zwischen 12:00 und 13:00 Uhr» oder «morgen um 09:00 Uhr». Das Feld ist freiwillig."><label for="erreichbarZeit">Genaue Uhrzeit, wann Sie erreichbar sind (optional)</label><input type="text" id="erreichbarZeit" placeholder="z. B. ab 18:30 Uhr oder 12:00–13:00 Uhr"><div class="help">Zum Beispiel «ab 18:30 Uhr», «12:00–13:00 Uhr» oder «morgen um 09:00 Uhr».</div></div>
 
         <div class="review" id="review"></div>
@@ -341,7 +341,7 @@ aside.summary .hint{color:var(--muted);font-size:.85rem;line-height:1.45;margin:
           <span>Ich möchte gelegentlich Informationen von ProTec erhalten (optional).</span></label>
         <p class="err-msg hidden" id="err6"></p>
         <div class="notice" id="sendNote">Beim Absenden wird Ihre Anfrage direkt an
-          <strong>info@protec-facilities.ch</strong> gesendet – inklusive Ihrer Bilder, Videos oder Pläne als Anhang.
+          <strong>info@protec-facilities.ch</strong> gesendet, inklusive Ihrer Bilder, Videos oder Pläne als Anhang.
           Sie erhalten automatisch eine Bestätigungs-Mail an Ihre E-Mail-Adresse.
           Alternativ: <a href="tel:+41445972555">044 597 25 55</a>.</div>
       </section>
@@ -432,14 +432,14 @@ var SPIEL_F=[F("geraete","Anzahl Spielgeräte",O(["1–3",2],["4–6",5],["über
 
 /* ---------- Dienstleistungen & Unterpunkte ---------- */
 
-function svgIcon(inner){
-  return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+inner+"</svg>";
+function svgIcon(inner,strokeWidth){
+  return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="'+(strokeWidth||"1.8")+'" stroke-linecap="round" stroke-linejoin="round">'+inner+"</svg>";
 }
 var ICONS={
-  hauswartung:svgIcon('<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/>'),
-  reinigung:svgIcon('<path d="M3.8 12.6h9.6L12.3 20.4a1.35 1.35 0 0 1-1.35 1.15H6.45A1.35 1.35 0 0 1 5.1 20.4L3.8 12.6z"/><path d="M3.2 12.6c0-1.45 2.4-2.55 5.4-2.55s5.4 1.1 5.4 2.55"/><path d="M20.4 3.4L14.2 13.8"/><path d="M12.1 13.2h5.2l-.55 2.15h-5.3z"/><path d="M12.6 15.35v2.7"/><path d="M14.5 15.35v3"/><path d="M16.4 15.35v2.7"/>'),
-  garten:svgIcon('<path d="M12 21V11"/><path d="M12 11c0-5 4-8 8-8-1 6-4 8-8 8z"/><path d="M12 14c0-4-3-7-7-7 1 5 3 7 7 7z"/>'),
-  maler:svgIcon('<rect width="16" height="6" x="2" y="2" rx="2"/><path d="M10 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect width="4" height="6" x="8" y="16" rx="1"/>'),
+  hauswartung:svgIcon('<path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9.5h12V10"/><path d="M10 19.5v-5h4v5"/>',"1.7"),
+  reinigung:svgIcon('<path d="M12 3.5c2.8 3.8 5.5 6.9 5.5 10a5.5 5.5 0 1 1-11 0c0-3.1 2.7-6.2 5.5-10z"/>',"1.7"),
+  garten:svgIcon('<path d="M5.5 18.5C5.5 10.5 10.5 5 19.5 4.5c-.3 8.8-5 14-12.5 14"/><path d="M5.5 18.5c2.6-5.4 6.2-8.8 10.5-11"/>',"1.7"),
+  maler:svgIcon('<rect x="3.5" y="4" width="12.5" height="5" rx="1"/><path d="M16 6.5h3.5v5H12v2.5"/><rect x="10.5" y="14" width="3" height="6.5" rx="1"/>',"1.7"),
   sonstiges:svgIcon('<path d="M5 6h14v9H8l-3 3V6z"/>')
 };
 var SERVICES=[
@@ -458,9 +458,9 @@ var SERVICES=[
  {id:"technik",name:"Technische Kontrollen",fields:[
    M("anlagen","Anlagen",O(["Heizung",1],["Lüftung",1],["Klima",1],["Sanitär / Warmwasser",1],["Elektro",1],["Lift",1],["Brandschutz",1],["Sicherheit",1],["Photovoltaik",1],["Gebäudeautomation",1],["Sonstiges",1])),
    F("intervall","Kontrollintervall",O(["1× jährlich",1],["2× jährlich",2],["quartalsweise",4],["monatlich",12],["Beratung gewünscht",2]),true),
-   F("heiztyp","Heizung – Typ",O(["Öl",1],["Gas",1],["Wärmepumpe Luft-Wasser",1],["Wärmepumpe Sole-Wasser",1],["Fernwärme",1],["Holz / Pellets",1],["Elektro",1],["unbekannt",1]),false,nurHeizung),
-   F("leistung","Heizung – Leistung",O(["bis 20 kW",15],["21–50 kW",35],["51–100 kW",75],["101–250 kW",175],["über 250 kW",320],["unbekannt",0]),false,nurHeizung),
-   F("alter","Heizung – Alter",O(["bis 5 Jahre",3],["6–10 Jahre",8],["11–20 Jahre",15],["über 20 Jahre",25],["unbekannt",0]),false,nurHeizung),
+   F("heiztyp","Heizung: Typ",O(["Öl",1],["Gas",1],["Wärmepumpe Luft-Wasser",1],["Wärmepumpe Sole-Wasser",1],["Fernwärme",1],["Holz / Pellets",1],["Elektro",1],["unbekannt",1]),false,nurHeizung),
+   F("leistung","Heizung: Leistung",O(["bis 20 kW",15],["21–50 kW",35],["51–100 kW",75],["101–250 kW",175],["über 250 kW",320],["unbekannt",0]),false,nurHeizung),
+   F("alter","Heizung: Alter",O(["bis 5 Jahre",3],["6–10 Jahre",8],["11–20 Jahre",15],["über 20 Jahre",25],["unbekannt",0]),false,nurHeizung),
    F("flaeche","Beheizte Fläche",O(["bis 200 m²",150],["201–500 m²",350],["501–1’000 m²",750],["1’001–2’500 m²",1750],["2’501–5’000 m²",3750],["über 5’000 m²",6500]),false,nurHeizung),
    F("anliegen","Anliegen",O(["Kontrolle / Inspektion",1],["Wartung",1.3],["Störung oder Reparatur",1.5],["Beratung",0.7]))],
   price:function(a){var n=(a.anlagen?a.anlagen.length:0)||1,i=v(a,"intervall",2),f=v(a,"anliegen",1);
@@ -504,7 +504,7 @@ var SERVICES=[
     var f=v(a,"zeit",1)*v(a,"art",1);var w=v(a,"wohnungen",6);
     var wf=w>20?1.35:(w>8?1.15:1);
     return range(Math.max(120,base*f*wf*0.8),Math.max(180,base*f*wf*1.3),"pro Monat","Bereitschaftspauschale; Einsätze vor Ort nach Aufwand")}},
- {id:"sonst_hw",name:"Sonstiges / Weiss nicht – bitte beraten",fields:[],price:function(){return null}}
+ {id:"sonst_hw",name:"Sonstiges / Weiss nicht, bitte beraten",fields:[],price:function(){return null}}
 ]},
 {id:"reinigung",name:"Reinigung",icon:ICONS.reinigung,desc:"Unterhalt, Umzug mit Abgabegarantie, Fenster, Spezial",subs:[
  {id:"unterhalt",name:"Unterhaltsreinigung Wohnung",fields:[
@@ -522,7 +522,7 @@ var SERVICES=[
  {id:"umzug",name:"Umzugs- und Endreinigung",
   note:"Küche inkl. Geräte, Fenster und die ersten fünf Storen sind bei der Endreinigung inbegriffen. Hat die Wohnung mehr Storen, ist der zusätzliche Aufwand im Preisrahmen berücksichtigt.",
   fields:[
-   F("garantie","Abgabegarantie",O(["mit Abgabegarantie",1],["ohne Abgabegarantie",0.90],["weiss nicht – Beratung",1]),true),
+   F("garantie","Abgabegarantie",O(["mit Abgabegarantie",1],["ohne Abgabegarantie",0.90],["weiss nicht, Beratung",1]),true),
    F("zimmer","Wie viele Zimmer hat die Wohnung?",ZIMMER,true),
    F("baeder","Bäder / WCs",BAEDER),
    F("rollladen","Wie viele Rollladenstoren hat die Wohnung?",O(["keine",0],["1–5",3],["6–10",8],["11–20",15],["über 20",25]),true),
@@ -607,7 +607,7 @@ var SERVICES=[
   price:function(a){var fl=v(a,"flaeche");if(!fl)return null;
     var f=v(a,"art",1)*v(a,"dringend",1);
     return range(Math.max(550,fl*14*f),Math.max(950,fl*28*f),"einmalig","Nur Reinigung, ohne Trocknung oder Sanierung; Endpreis nach Besichtigung / Fotos")}},
- {id:"sonst_r",name:"Sonstiges / Weiss nicht – bitte beraten",fields:[],price:function(){return null}}
+ {id:"sonst_r",name:"Sonstiges / Weiss nicht, bitte beraten",fields:[],price:function(){return null}}
 ]},
 {id:"garten",name:"Gartenpflege",icon:ICONS.garten,desc:"Rasen, Hecken, Bäume, Beete, Saisonarbeiten",subs:[
  {id:"rasen",name:"Rasenpflege",fields:[
@@ -665,7 +665,7 @@ var SERVICES=[
     return range(Math.max(250,n*6*f),Math.max(350,n*10*f),"pro Monat","Giessen, Pflege, Kontrolle; Ersatzpflanzen separat")}},
  {id:"spiel_g",name:"Spielplatzkontrolle",fields:SPIEL_F,price:spielPreis},
  {id:"winter_g",name:"Winterdienst",fields:WINTER_F,price:winterPreis},
- {id:"sonst_g",name:"Sonstiges / Weiss nicht – bitte beraten",fields:[],price:function(){return null}}
+ {id:"sonst_g",name:"Sonstiges / Weiss nicht, bitte beraten",fields:[],price:function(){return null}}
 ]},
 {id:"maler",name:"Maler und Gipser",icon:ICONS.maler,desc:"Innen- und Aussenanstrich, Fassade, Gipserarbeiten",subs:[
  {id:"innen",name:"Innenanstrich",
@@ -718,9 +718,9 @@ var SERVICES=[
   price:function(a){var w=v(a,"wand");if(!w)return null;
     var s=lab(a,"streichen")==="Ja"?1:0;
     return range(Math.max(300,w*(9+s*17)),Math.max(460,w*(16+s*26)),"einmalig",s?"inkl. neu streichen":"nur Entfernen und Vorbereiten")}},
- {id:"sonst_m",name:"Sonstiges / Weiss nicht – bitte beraten",fields:[],price:function(){return null}}
+ {id:"sonst_m",name:"Sonstiges / Weiss nicht, bitte beraten",fields:[],price:function(){return null}}
 ]},
-{id:"sonstiges",name:"Sonstiges",icon:ICONS.sonstiges,desc:"Etwas anderes – beschreiben Sie es uns",subs:[
+{id:"sonstiges",name:"Sonstiges",icon:ICONS.sonstiges,desc:"Etwas anderes: beschreiben Sie es uns",subs:[
  {id:"sonst_allg",name:"Sonstiges / Beratung gewünscht",fields:[
    T("was","Worum geht es?","z. B. Reparatur, Spezialauftrag …")],price:function(){return null}}
 ]}
@@ -743,7 +743,7 @@ function selectedSubs(){
 }
 function subAnswers(key){return state.answers[key]||{}}
 function priceOf(item){try{return item.sub.price(subAnswers(item.key))}catch(e){return null}}
-function priceText(p){return p?CHF(p.min)+" – "+CHF(p.max).replace("CHF ","")+" "+p.period:"Preis nach Beratung"}
+function priceText(p){return p?CHF(p.min)+" bis "+CHF(p.max).replace("CHF ","")+" "+p.period:"Preis nach Beratung"}
 /* Besichtigung je Unterpunkt:
    noetig   = Besichtigung ist nötig, wird vermerkt (keine Option)
    optional = Besichtigung wird als Frage angeboten
@@ -770,7 +770,7 @@ function besichtigungModus(item){return BESICHTIGUNG[item.key]||"optional"}
 function besichtigungInfo(item){
   var m=besichtigungModus(item);
   if(m==="noetig")return{modus:m,title:"Besichtigung nötig.",
-    text:"Für diese Arbeit schauen wir uns das vor Ort an, bevor wir die verbindliche Offerte erstellen. Wir melden uns für einen Termin – Sie müssen hier nichts auswählen. Bilder oder ein Video in Schritt 5 helfen uns zur Vorbereitung."};
+    text:"Für diese Arbeit schauen wir uns das vor Ort an, bevor wir die verbindliche Offerte erstellen. Wir melden uns für einen Termin. Sie müssen hier nichts auswählen. Bilder oder ein Video in Schritt 5 helfen uns zur Vorbereitung."};
   if(m==="video")return{modus:m,title:"Statt Besichtigung: Video oder Bilder.",
     text:"Eine Besichtigung ist nicht nötig. Laden Sie in Schritt 5 ein kurzes Video (Rundgang) oder Bilder hoch, dann können wir die Offerte nach Ihren Angaben erstellen."};
   if(m==="plan"){
@@ -818,22 +818,22 @@ var HELP_ID={
  gebaeude:"Aus wie vielen separaten Gebäuden besteht die Liegenschaft? Zählen Sie jedes separate Haus einzeln.",
  stockwerke:"Wie viele Stockwerke hat das Gebäude bzw. das Treppenhaus? Zählen Sie das Erdgeschoss mit.",
  praesenz:"Wie oft sollen wir vor Ort sein? «1× pro Woche» heisst ein fester Einsatz pro Woche für Kontrollen und kleine Arbeiten. «Nach Bedarf» heisst: Wir kommen nur, wenn etwas anfällt oder Sie uns rufen.",
- aussen:"Die Fläche rund ums Haus: Wege, Plätze, Rasen und Beete – nicht die Gebäudefläche. Schätzen genügt, zum Beispiel Länge mal Breite des Grundstücks.",
+ aussen:"Die Fläche rund ums Haus: Wege, Plätze, Rasen und Beete, nicht die Gebäudefläche. Schätzen genügt, zum Beispiel Länge mal Breite des Grundstücks.",
  anlagen:"Welche Anlagen sollen wir kontrollieren? Mehrfachauswahl ist möglich. Kreuzen Sie nur an, was vorhanden ist und geprüft werden soll. Der Service durch eine Spezialfirma (z. B. Heizungsservice) ist darin nicht enthalten.",
  intervall:"Wie oft pro Jahr sollen die Kontrollen stattfinden? Monatlich ist bei grossen Anlagen üblich, jährlich bei kleinen. Wenn Sie unsicher sind, wählen Sie «Beratung gewünscht».",
- heiztyp:"Mit welchem Energieträger heizt die Anlage? Das steht meist auf dem Heizgerät oder in den Unterlagen zur Liegenschaft. Wenn Sie es nicht wissen, wählen Sie «unbekannt» – wir klären es mit Ihnen.",
+ heiztyp:"Mit welchem Energieträger heizt die Anlage? Das steht meist auf dem Heizgerät oder in den Unterlagen zur Liegenschaft. Wenn Sie es nicht wissen, wählen Sie «unbekannt». Wir klären es mit Ihnen.",
  leistung:"Die Heizleistung in Kilowatt (kW) steht auf dem Typenschild des Heizgeräts. Wenn Sie sie nicht finden, wählen Sie «unbekannt».",
  alter:"Wie alt ist die Heizung ungefähr? Das Baujahr steht auf dem Typenschild. «Unbekannt» ist auch in Ordnung.",
  anliegen:"Geht es um eine reine Kontrolle mit Protokoll, um Wartung, um eine Störung bzw. Reparatur oder zuerst um eine Beratung?",
- dringend:"Wie schnell muss es gehen – sofort als Notfall, innert einer Woche oder planbar zu einem späteren Zeitpunkt?",
- wechsel:"Wie viele Mieterwechsel gibt es pro Jahr ungefähr? Nehmen Sie den Erfahrungswert der letzten Jahre – eine Schätzung genügt.",
+ dringend:"Wie schnell muss es gehen: sofort als Notfall, innert einer Woche oder planbar zu einem späteren Zeitpunkt?",
+ wechsel:"Wie viele Mieterwechsel gibt es pro Jahr ungefähr? Nehmen Sie den Erfahrungswert der letzten Jahre. Eine Schätzung genügt.",
  protokoll:"Bei einer Abnahme mit Protokoll halten wir schriftlich fest, in welchem Zustand die Wohnung übergeben wurde, inklusive Mängeln und Zählerständen. Das schützt Sie bei Streitigkeiten mit Mietern.",
  schluessel:"Schlüsselverwaltung heisst: Wir verwahren Ersatz- oder Hauptschlüssel sicher bei uns, damit wir im Notfall oder für Handwerker Zugang haben, ohne dass Sie vor Ort sein müssen.",
  schlanzahl:"Wie viele Schlüssel umfasst die Schliessanlage ungefähr? Zählen Sie alle Schlüssel zusammen, ungefähr genügt.",
  leerung:"Wie oft sollen wir die Container am Abfuhrtag bereitstellen und danach wieder zurückstellen? Wählen Sie den Rhythmus Ihrer Gemeinde-Abfuhr.",
  arten:"Welche Abfallarten fallen an und sollen von uns bereitgestellt werden? Mehrfachauswahl ist möglich.",
  salz:"Sollen wir Salz und Splitt mitbringen oder ist ein Vorrat vor Ort vorhanden, den wir verwenden dürfen?",
- bereiche:"Welche Flächen müssen im Winter geräumt und gestreut werden? Mehrfachauswahl ist möglich – zum Beispiel Gehwege und die Garageneinfahrt.",
+ bereiche:"Welche Flächen müssen im Winter geräumt und gestreut werden? Mehrfachauswahl ist möglich, zum Beispiel Gehwege und die Garageneinfahrt.",
  lift:"Gibt es einen Lift? Dann gehören Kabine und Liftumgebung zur Reinigung dazu.",
  haeufigkeit:"Wie oft soll die Arbeit ausgeführt werden, zum Beispiel wöchentlich, monatlich oder einmalig? Die Häufigkeit können Sie später jederzeit anpassen.",
  geraete:"Zählen Sie die Spielgeräte: Schaukel, Rutsche, Klettergerüst, Wippe usw. zählen je als ein Gerät.",
@@ -843,13 +843,13 @@ var HELP_ID={
  tage:"An welchen Wochentagen soll der Pikett-Dienst gelten? Mehrfachauswahl ist möglich, zum Beispiel nur Samstag und Sonntag.",
  baeder:"Zählen Sie alle Bäder und separaten WCs: Ein Bad mit WC zählt als eines, ein zusätzliches Gäste-WC zählt extra.",
  mittel:"Sollen wir Reinigungsmittel und Geräte mitbringen oder ist alles bei Ihnen vorhanden? «Durch ProTec» heisst: Sie müssen sich um nichts kümmern.",
- garantie:"Mit Abgabegarantie reinigen wir so lange, bis die Wohnung von Verwaltung oder Vermieter abgenommen wird. Wird bei der Abgabe etwas beanstandet, reinigen wir kostenlos nach. Ohne Garantie reinigen wir gründlich, die Verantwortung bei der Abgabe bleibt aber bei Ihnen. Wenn Sie unsicher sind, wählen Sie «Beratung» – bei Umzugsreinigungen empfehlen wir die Garantie.",
+ garantie:"Mit Abgabegarantie reinigen wir so lange, bis die Wohnung von Verwaltung oder Vermieter abgenommen wird. Wird bei der Abgabe etwas beanstandet, reinigen wir kostenlos nach. Ohne Garantie reinigen wir gründlich, die Verantwortung bei der Abgabe bleibt aber bei Ihnen. Wenn Sie unsicher sind, wählen Sie «Beratung». Bei Umzugsreinigungen empfehlen wir die Garantie.",
  zimmer:"Die Zimmerzahl der Wohnung ohne Küche und Bad, wie im Mietvertrag. 3.5 Zimmer heisst zum Beispiel Wohnzimmer, zwei Schlafzimmer und ein Essbereich.",
- balkon:"Soll der Balkon oder die Terrasse mitgereinigt werden – Boden, Geländer und Ablauf? Geben Sie die ungefähre Grösse an. Wenn es keinen Balkon gibt, wählen Sie «kein Balkon».",
+ balkon:"Soll der Balkon oder die Terrasse mitgereinigt werden: Boden, Geländer und Ablauf? Geben Sie die ungefähre Grösse an. Wenn es keinen Balkon gibt, wählen Sie «kein Balkon».",
  keller:"Soll das Kellerabteil oder der Estrich ebenfalls gereinigt bzw. besenrein übergeben werden? Das wird bei Abgaben oft verlangt.",
  abgabe:"Wann ist der Abgabetermin bei Verwaltung oder Vermieter? Wir reinigen kurz davor. Wenn der Termin noch nicht feststeht, lassen Sie das Feld leer.",
  uebergabe:"Sollen wir bei der Wohnungsübergabe an Verwaltung oder Vermieter dabei sein? Dann zeigen wir die Wohnung, beantworten Fragen und können bei einer Beanstandung direkt reagieren.",
- grund:"Was ist der Anlass für die Grundreinigung – Frühjahrsputz, eine Renovation oder starke Verschmutzung? Wählen Sie, was am ehesten zutrifft.",
+ grund:"Was ist der Anlass für die Grundreinigung: Frühjahrsputz, eine Renovation oder starke Verschmutzung? Wählen Sie, was am ehesten zutrifft.",
  wc:"Wie viele WC-Anlagen gibt es? Zählen Sie jeden WC-Raum als eine Anlage, auch wenn darin mehrere Kabinen sind.",
  material:"Sollen wir Verbrauchsmaterial wie WC-Papier, Seife und Handtücher nachfüllen und besorgen? Dann müssen Sie sich um nichts kümmern.",
  etappe:"In welcher Bauetappe ist das Objekt? Rohbau heisst grobe Reinigung, «bezugsfertig» heisst feine Endreinigung vor dem Einzug.",
@@ -869,7 +869,7 @@ var HELP_ID={
  deckenfl:"Die Deckenfläche aller Räume zusammen. Sie entspricht ungefähr der Wohnfläche der Räume, die gestrichen werden.",
  wand:"Die Wandfläche aller Räume zusammen, die gestrichen werden sollen. Schätzen genügt: Faustregel ist Wohnfläche mal 2.5. Fenster und Türen müssen Sie nicht abziehen.",
  farbe:"Soll es Weiss sein oder ein Farbton? Bei «Beratung» schauen wir uns die Farbwahl mit Ihnen an.",
- geruest:"Ist für die Fassade ein Gerüst nötig? Ab zwei Stockwerken ist das meist der Fall. Wenn Sie unsicher sind, wählen Sie «unbekannt» – wir prüfen es vor Ort.",
+ geruest:"Ist für die Fassade ein Gerüst nötig? Ab zwei Stockwerken ist das meist der Fall. Wenn Sie unsicher sind, wählen Sie «unbekannt». Wir prüfen es vor Ort.",
  arbeiten:"Welche Arbeiten am Rasen wünschen Sie? Mehrfachauswahl ist möglich. Mähen ist die Basis, Vertikutieren entfernt Moos und Filz, Aerifizieren lockert den Boden.",
  laenge:"Die Länge aller Hecken zusammen in Laufmetern. Messen oder schätzen Sie jede Hecke und zählen Sie alles zusammen.",
  schnitt:"Wie oft soll die Hecke geschnitten werden? Zweimal jährlich heisst einmal im Frühling und einmal im Herbst, so bleibt sie dicht und in Form.",
@@ -879,12 +879,12 @@ var HELP_ID={
  saison:"Für welche Saison wünschen Sie die Arbeiten? Frühling und Herbst sind die Hauptzeiten für Rückschnitt und Pflege. «Ganzjährig» umfasst alle Saisonarbeiten.",
  rueckschnitt:"Müssen die Pflanzen an Laube oder Pergola zurückgeschnitten werden, zum Beispiel Reben, Rosen oder Efeu?",
  pflanzen:"Wie viele Zimmerpflanzen sollen gepflegt werden? Zählen Sie alle Pflanzen in Büro oder Wohnung zusammen.",
- pflege:"Wie oft sollen wir zum Giessen und Pflegen kommen – wöchentlich, alle zwei Wochen oder monatlich? Wenn Sie unsicher sind, beraten wir Sie gerne.",
- was:"Beschreiben Sie kurz, worum es geht – zum Beispiel eine Reparatur, ein Spezialauftrag oder etwas, das Sie in der Liste nicht gefunden haben. Wir melden uns bei Ihnen."
+ pflege:"Wie oft sollen wir zum Giessen und Pflegen kommen: wöchentlich, alle zwei Wochen oder monatlich? Wenn Sie unsicher sind, beraten wir Sie gerne.",
+ was:"Beschreiben Sie kurz, worum es geht, zum Beispiel eine Reparatur, ein Spezialauftrag oder etwas, das Sie in der Liste nicht gefunden haben. Wir melden uns bei Ihnen."
 };
 var HELP_SUB={
- "liegenschaft:dauer":"Für wie lange soll die Betreuung vereinbart werden – einmalig, für ein Jahr, mehrjährig oder noch offen?",
- "pikett:dauer":"Für wie lange soll der Pikett-Dienst laufen – einmalig für einen Anlass, für eine begrenzte Zeit oder laufend?",
+ "liegenschaft:dauer":"Für wie lange soll die Betreuung vereinbart werden: einmalig, für ein Jahr, mehrjährig oder noch offen?",
+ "pikett:dauer":"Für wie lange soll der Pikett-Dienst laufen: einmalig für einen Anlass, für eine begrenzte Zeit oder laufend?",
  "pikett:wohnungen":"Für wie viele Wohnungen bzw. Liegenschaften gilt der Pikett-Dienst? Zählen Sie alle Einheiten zusammen.",
  "pikett:art":"Telefon-Pikett heisst: Wir sind erreichbar und organisieren Hilfe. «Vor Ort» heisst: Wir kommen selbst vorbei, innert der gewählten Zeit.",
  "pikett:zeit":"In welchem Zeitfenster soll der Pikett-Dienst gelten, zum Beispiel abends, nachts oder am Wochenende? Wählen Sie das Fenster, das Sie abdecken möchten.",
@@ -894,7 +894,7 @@ var HELP_SUB={
  "reparaturen:anzahl":"Wie viele einzelne Reparaturen sind es ungefähr? Jede defekte Stelle zählt als eine, zum Beispiel ein tropfender Hahn und eine klemmende Tür sind zwei.",
  "container:anzahl":"Wie viele Container müssen bereitgestellt und zurückgestellt werden? Zählen Sie alle Container der Liegenschaft zusammen.",
  "fenster:anzahl":"Wie viele Fenster sollen gereinigt werden? Zählen Sie jedes Fenster einzeln, grosse Fensterfronten ungefähr als mehrere Fenster.",
- "fenster:zugang":"Wie kommen wir an die Fenster heran – von innen, mit einer Leiter oder nur mit Gerüst bzw. Hebebühne?",
+ "fenster:zugang":"Wie kommen wir an die Fenster heran: von innen, mit einer Leiter oder nur mit Gerüst bzw. Hebebühne?",
  "storen:rollladen":"Rollladenstoren sind die Storen, die man mit einer Kurbel oder einem Gurt nach oben zieht. Zählen Sie jeden Rollladen einzeln. Wenn keine Rollladenstoren gereinigt werden sollen, wählen Sie «keine».",
  "storen:lamellen":"Lamellenstoren sind die Storen mit den feinen, verstellbaren Lamellen. Zählen Sie jede Lamellenstore einzeln. Wenn keine Lamellenstoren gereinigt werden sollen, wählen Sie «keine».",
  "storen:hoehe":"In welchem Stockwerk sind die Storen? Wählen Sie das höchste betroffene Stockwerk.",
@@ -902,25 +902,25 @@ var HELP_SUB={
  "baum:hoehe":"Wie hoch ist der grösste Baum ungefähr, von Boden bis Baumkrone? Schätzen genügt.",
  "hecke:hoehe":"Wie hoch ist die Hecke ungefähr, von Boden bis Oberkante? Schätzen genügt.",
  "laube:anzahl":"Wie viele Lauben oder Pergolen sollen gepflegt werden?",
- "spezial:art":"Was ist passiert – Wasserschaden, Feuer bzw. Rauch, Sturm oder etwas anderes? Wählen Sie, was am ehesten zutrifft.",
+ "spezial:art":"Was ist passiert: Wasserschaden, Feuer bzw. Rauch, Sturm oder etwas anderes? Wählen Sie, was am ehesten zutrifft.",
  "unterhalt:zustand":"Ist die Wohnung möbliert? Dann reinigen wir um die Möbel herum und auf Wunsch auch die Oberflächen. «Leer» heisst: Es stehen keine Möbel in der Wohnung.",
  "umzug:rollladen":"Rollladenstoren sind die Storen, die man mit einer Kurbel oder einem Gurt nach oben zieht, meist aus Aluminium oder Kunststoff mit breiten, festen Lamellen. Zählen Sie jeden Rollladen einzeln, zum Beispiel pro Fenster einen.",
  "umzug:lamellen":"Lamellenstoren sind die Storen mit den feinen, verstellbaren Lamellen, die man kippen kann, damit mehr oder weniger Licht hereinkommt. Zählen Sie jede Lamellenstore einzeln, zum Beispiel pro Fenster eine. Wenn die Wohnung beide Arten hat, geben Sie bitte beide Zahlen an.",
- "umzug:moebliert":"Leer: In der Wohnung stehen keine Möbel mehr, alle Räume sind leer.\nTeilweise möbliert: Einzelne Möbel stehen noch, zum Beispiel ein Bett, ein Sofa oder ein paar Schränke – die meisten Räume sind aber leer.\nKomplett möbliert: Die Wohnung ist noch eingerichtet wie bewohnt, zum Beispiel mit Betten, Sofa, Tischen und Schränken in den Räumen.",
+ "umzug:moebliert":"Leer: In der Wohnung stehen keine Möbel mehr, alle Räume sind leer.\nTeilweise möbliert: Einzelne Möbel stehen noch, zum Beispiel ein Bett, ein Sofa oder ein paar Schränke. Die meisten Räume sind aber leer.\nKomplett möbliert: Die Wohnung ist noch eingerichtet wie bewohnt, zum Beispiel mit Betten, Sofa, Tischen und Schränken in den Räumen.",
  "umzug:verschmutzung":"Normal verschmutzt: Übliche Spuren vom Wohnen, zum Beispiel Staub, leichte Kalkspuren im Bad und normaler Küchenschmutz.\nMittelmässig verschmutzt: Deutlich mehr Schmutz, zum Beispiel hartnäckiger Kalk im Bad, Fett an Küche und Backofen, Flecken auf den Böden oder eine Wohnung, die lange nicht gründlich gereinigt wurde.\nStark verschmutzt: Sehr hartnäckiger Schmutz, zum Beispiel dicke Kalk- und Fettablagerungen, Nikotinspuren in einer Raucherwohnung, viele Tierhaare und Tiergerüche oder Abfall und Reste in der Wohnung.",
  "innen:zustand":"Ist der Raum beim Streichen leer oder möbliert? Dann werden die Möbel abgedeckt und bei Bedarf verschoben.",
- "innen:untergrund":"Woraus bestehen die Wände – Weissputz, Abrieb, Tapete, Beton, Holz oder Gipskarton?",
- "fassade:untergrund":"Woraus besteht die Fassade – Verputz, Beton, Holz oder Eternit?",
- "graffiti:untergrund":"Auf welchem Material ist das Graffiti – Beton, Verputz, Metall oder Glas?",
+ "innen:untergrund":"Woraus bestehen die Wände: Weissputz, Abrieb, Tapete, Beton, Holz oder Gipskarton?",
+ "fassade:untergrund":"Woraus besteht die Fassade: Verputz, Beton, Holz oder Eternit?",
+ "graffiti:untergrund":"Auf welchem Material ist das Graffiti: Beton, Verputz, Metall oder Glas?",
  "fassade:stockwerke":"Wie viele Stockwerke hat das Gebäude, inklusive Erdgeschoss?",
  "treppen_hw:stockwerke":"Wie viele Stockwerke hat das Treppenhaus, inklusive Erdgeschoss und Kellerabgang, falls dieser mitgereinigt werden soll?",
  "treppen_r:stockwerke":"Wie viele Stockwerke hat das Treppenhaus, inklusive Erdgeschoss und Kellerabgang, falls dieser mitgereinigt werden soll?",
  "treppen_hw:wohnungen":"Wie viele Wohnungen nutzen dieses Treppenhaus? Zählen Sie alle Wohnungen, die über dieses Treppenhaus erreicht werden.",
  "treppen_r:wohnungen":"Wie viele Wohnungen nutzen dieses Treppenhaus? Zählen Sie alle Wohnungen, die über dieses Treppenhaus erreicht werden.",
- "gartenunterhalt:zugang":"Wie ist der Zugang zum Garten – ebenerdig, über Treppen oder in Hanglage?",
+ "gartenunterhalt:zugang":"Wie ist der Zugang zum Garten: ebenerdig, über Treppen oder in Hanglage?",
  "technik:flaeche":"Die beheizte Fläche des Gebäudes, also alle Räume, die von der Heizung versorgt werden. Sie steht oft in den Liegenschaftsunterlagen. Schätzen genügt.",
- "winter_hw:flaeche":"Nur die Fläche, die geräumt und gestreut werden muss: Gehwege, Zufahrt, Parkplätze und Treppen – nicht das ganze Grundstück. Schätzen: Länge mal Breite jeder Fläche, alles zusammenzählen.",
- "winter_g:flaeche":"Nur die Fläche, die geräumt und gestreut werden muss: Gehwege, Zufahrt, Parkplätze und Treppen – nicht das ganze Grundstück. Schätzen: Länge mal Breite jeder Fläche, alles zusammenzählen.",
+ "winter_hw:flaeche":"Nur die Fläche, die geräumt und gestreut werden muss: Gehwege, Zufahrt, Parkplätze und Treppen, nicht das ganze Grundstück. Schätzen: Länge mal Breite jeder Fläche, alles zusammenzählen.",
+ "winter_g:flaeche":"Nur die Fläche, die geräumt und gestreut werden muss: Gehwege, Zufahrt, Parkplätze und Treppen, nicht das ganze Grundstück. Schätzen: Länge mal Breite jeder Fläche, alles zusammenzählen.",
  "umgebung:flaeche":"Die gesamte Aussenfläche, die gepflegt werden soll: Wege, Plätze und Grünflächen rund ums Gebäude. Schätzen genügt.",
  "unterhalt:flaeche":"Die Wohnfläche laut Mietvertrag, alle Räume zusammen.",
  "grund:flaeche":"Die Wohnfläche laut Mietvertrag, alle Räume zusammen.",
@@ -930,7 +930,7 @@ var HELP_SUB={
  "hochdruck:flaeche":"Die Fläche, die mit Hochdruck gereinigt werden soll, zum Beispiel Sitzplatz, Einfahrt oder Gehweg. Länge mal Breite genügt als Schätzung.",
  "teppich:flaeche":"Die Teppichfläche, die gereinigt werden soll. Bei mehreren Teppichen zählen Sie alle zusammen.",
  "graffiti:flaeche":"Wie gross ist die besprühte Fläche ungefähr? Ein Foto können Sie in Schritt 5 hochladen.",
- "spezial:flaeche":"Die Fläche, die vom Schaden betroffen ist und gereinigt werden muss – nicht unbedingt die ganze Wohnung.",
+ "spezial:flaeche":"Die Fläche, die vom Schaden betroffen ist und gereinigt werden muss, nicht unbedingt die ganze Wohnung.",
  "rasen:flaeche":"Nur die Rasenfläche, ohne Beete, Wege und Sitzplatz. Schätzen: Länge mal Breite der Rasenstücke, alles zusammenzählen.",
  "vertikutieren:flaeche":"Nur die Rasenfläche, ohne Beete, Wege und Sitzplatz. Schätzen: Länge mal Breite der Rasenstücke, alles zusammenzählen.",
  "gartenunterhalt:flaeche":"Die Gesamtfläche des Gartens bzw. der Grünanlage: Rasen, Beete, Hecken und Wege zusammen.",
@@ -1504,7 +1504,7 @@ function pickOrt(plzId,ortId,helpId,suggestId,entry){
   document.getElementById(ortId).value=entry.ort;
   autoOrtName[ortId]=entry.ort;
   var help=document.getElementById(helpId);
-  if(help){help.textContent="✓ PLZ automatisch ausgefüllt: "+entry.plz+" "+entry.ort+" – bei Bedarf einfach anpassen.";
+  if(help){help.textContent="✓ PLZ automatisch ausgefüllt: "+entry.plz+" "+entry.ort+". Bei Bedarf einfach anpassen.";
     help.classList.remove("hidden")}
   hideOrtSuggest(suggestId);
   if(plzId==="plz")plzHelpUpdate();
@@ -1524,7 +1524,7 @@ function showOrtSuggest(plzId,ortId,helpId,suggestId,matches){
   });
   if(matches.total>matches.list.length){
     var more=document.createElement("span");more.className="more";
-    more.textContent="+ "+(matches.total-matches.list.length)+" weitere – bitte PLZ eingeben";
+    more.textContent="+ "+(matches.total-matches.list.length)+" weitere. Bitte PLZ eingeben";
     box.appendChild(more);
   }
   box.classList.remove("hidden");
@@ -1545,7 +1545,7 @@ function applyOrt(plzId,ortId,helpId,suggestId){
   if(exact.length===1){pickOrt(plzId,ortId,helpId,suggestId,exact[0]);return exact[0]}
   var matches=ortMatches(q);
   if(exact.length>1){
-    if(help){help.textContent="Für "+exact[0].ort+" gibt es mehrere PLZ – bitte passende unten antippen oder PLZ daneben eingeben.";
+    if(help){help.textContent="Für "+exact[0].ort+" gibt es mehrere PLZ. Bitte passende unten antippen oder PLZ daneben eingeben.";
       help.classList.remove("hidden")}
     showOrtSuggest(plzId,ortId,helpId,suggestId,matches);
     return null;
@@ -1556,7 +1556,7 @@ function applyOrt(plzId,ortId,helpId,suggestId){
   }else{
     hideOrtSuggest(suggestId);
     if(help){
-      if(nq.length>=3){help.textContent="Diesen Ort kennen wir nicht – bitte PLZ daneben von Hand eingeben.";
+      if(nq.length>=3){help.textContent="Diesen Ort kennen wir nicht. Bitte PLZ daneben von Hand eingeben.";
         help.classList.remove("hidden")}
       else help.classList.add("hidden");
     }
@@ -1577,13 +1577,13 @@ function applyPlz(plzId,ortId,helpId){
   var name=plz.value.length===4?ortFuerPlz(plz.value):null;
   if(name){
     ort.value=name;autoOrtName[ortId]=name;
-    if(help){help.textContent="✓ Ort automatisch ausgefüllt: "+plz.value+" "+name+" – bei Bedarf einfach anpassen.";
+    if(help){help.textContent="✓ Ort automatisch ausgefüllt: "+plz.value+" "+name+". Bei Bedarf einfach anpassen.";
       help.classList.remove("hidden")}
   }else{
     if(ort.value&&ort.value===autoOrtName[ortId])ort.value="";
     autoOrtName[ortId]="";
     if(help){
-      if(plz.value.length===4){help.textContent="Diese PLZ kennen wir nicht – bitte den Ort von Hand eintragen.";
+      if(plz.value.length===4){help.textContent="Diese PLZ kennen wir nicht. Bitte den Ort von Hand eintragen.";
         help.classList.remove("hidden")}
       else help.classList.add("hidden");
     }
@@ -1595,9 +1595,9 @@ function plzHelpUpdate(){
   var name=val.length===4?ortFuerPlz(val):null;
   if(val.length===4){
     var n=+val;
-    if(n>=8000&&n<=8999)help.textContent="✓ "+(name?val+" "+name+" – ":"")+"Region Zürich, wir sind in Ihrer Nähe im Einsatz.";
-    else help.textContent="Hinweis: "+(name?val+" "+name+" liegt":"Das liegt")+" ausserhalb der Region Zürich. Sie können die Anfrage trotzdem senden – wir melden uns, ob wir es übernehmen können.";
-  }else help.textContent="Einsatzgebiet: Region Zürich (Stadt Zürich und Umgebung, ca. 30 km). PLZ eingeben, Ort kommt automatisch – oder Ort schreiben, PLZ kommt automatisch (z. B. Brüttisellen → 8306).";
+    if(n>=8000&&n<=8999)help.textContent="✓ "+(name?val+" "+name+". ":"")+"Region Zürich, wir sind in Ihrer Nähe im Einsatz.";
+    else help.textContent="Hinweis: "+(name?val+" "+name+" liegt":"Das liegt")+" ausserhalb der Region Zürich. Sie können die Anfrage trotzdem senden. Wir melden uns, ob wir es übernehmen können.";
+  }else help.textContent="Einsatzgebiet: Region Zürich (Stadt Zürich und Umgebung, ca. 30 km). PLZ eingeben, Ort kommt automatisch, oder Ort schreiben, PLZ kommt automatisch (z. B. Brüttisellen → 8306).";
 }
 
 
@@ -1659,7 +1659,7 @@ function syncAfterOrt(plzId){
       $("#kplz").value=$("#plz").value;$("#kort").value=$("#ort").value;
       autoOrtName.kort=$("#kort").value;mirrorKontakt=true;
       var h=$("#kortHelp");
-      h.textContent="✓ PLZ automatisch ausgefüllt: "+$("#kplz").value+" "+$("#kort").value+" – bei Bedarf einfach anpassen.";
+      h.textContent="✓ PLZ automatisch ausgefüllt: "+$("#kplz").value+" "+$("#kort").value+". Bei Bedarf einfach anpassen.";
       h.classList.remove("hidden");hideOrtSuggest("kortSuggest");
     }
   }else{
@@ -1668,7 +1668,7 @@ function syncAfterOrt(plzId){
       $("#plz").value=$("#kplz").value;$("#ort").value=$("#kort").value;
       autoOrtName.ort=$("#ort").value;mirrorEinsatz=true;
       var h2=$("#ortHelp");
-      h2.textContent="✓ PLZ automatisch ausgefüllt: "+$("#plz").value+" "+$("#ort").value+" – bei Bedarf einfach anpassen.";
+      h2.textContent="✓ PLZ automatisch ausgefüllt: "+$("#plz").value+" "+$("#ort").value+". Bei Bedarf einfach anpassen.";
       h2.classList.remove("hidden");hideOrtSuggest("ortSuggest");plzHelpUpdate();
     }
   }
@@ -1704,7 +1704,7 @@ function renderSubs(){
   var chosen=SERVICES.filter(function(s){return state.services[s.id]});
   if(!chosen.length){$("#subWrap").innerHTML='<p class="notice">Bitte wählen Sie zuerst in Schritt 1 mindestens eine Dienstleistung.</p>';return}
   $("#subWrap").innerHTML=chosen.map(function(svc){
-    return '<h3 class="group" data-help="'+esc("Wählen Sie alle Arbeiten aus, die wir im Bereich "+svc.name+" übernehmen sollen. Mehrere Arbeiten sind gleichzeitig möglich – zu jeder stellen wir im nächsten Schritt eigene Fragen. Wenn Sie unsicher sind, wählen Sie «Sonstiges / Weiss nicht – bitte beraten».")+'" data-help-key="subs:'+svc.id+'">'+svc.icon+'<span>'+esc(svc.name)+'</span></h3><div class="chips">'+
+    return '<h3 class="group" data-help="'+esc("Wählen Sie alle Arbeiten aus, die wir im Bereich "+svc.name+" übernehmen sollen. Mehrere Arbeiten sind gleichzeitig möglich. Zu jeder stellen wir im nächsten Schritt eigene Fragen. Wenn Sie unsicher sind, wählen Sie «Sonstiges / Weiss nicht, bitte beraten».")+'" data-help-key="subs:'+svc.id+'">'+svc.icon+'<span>'+esc(svc.name)+'</span></h3><div class="chips">'+
       svc.subs.map(function(sub){
         var k=subKey(svc.id,sub.id),sel=state.subs[k];
         return '<button type="button" class="chip'+(sel?" sel":"")+'" data-sub="'+k+'" aria-pressed="'+!!sel+'">'+esc(sub.name)+'</button>';
@@ -1746,7 +1746,7 @@ function renderDetails(){
       (function(){var b=besichtigungInfo(item);
         return '<p class="subinfo'+(b.modus==="noetig"?" noetig":"")+'"><strong>'+esc(b.title)+"</strong> "+esc(b.text)+"</p>"})()+
       (item.sub.fields.length?item.sub.fields.map(function(f){return fieldHTML(item,f)}).join(""):
-        '<p class="sub">Beschreiben Sie Ihr Anliegen in Schritt 5 – wir beraten Sie gerne.</p>')+"</div>";
+        '<p class="sub">Beschreiben Sie Ihr Anliegen in Schritt 5. Wir beraten Sie gerne.</p>')+"</div>";
   }).join("");
   enhanceHelp(wrap);
   $$("#detailWrap .chip").forEach(function(b){b.onclick=function(){
@@ -1841,11 +1841,11 @@ function syncConditional(){
   $("#datumRow").classList.toggle("hidden",state.single.wunschtermin!=="Konkretes Datum");
   var g=besichtigungGruppen(),info=[];
   if(g.noetig.length)info.push('<p class="notice" style="margin-bottom:14px"><strong>Besichtigung nötig:</strong> '+
-    esc(subNamen(g.noetig))+". Dafür kommen wir vor der verbindlichen Offerte vorbei und melden uns für einen Termin – "+
-    "das müssen Sie nicht auswählen, es ist für diese Arbeiten nötig. Geben Sie unten einfach an, wann es Ihnen passt.</p>");
-  if(g.video.length)info.push('<p class="notice" style="margin-bottom:14px"><strong>Statt Besichtigung – Video oder Bilder:</strong> '+
+    esc(subNamen(g.noetig))+". Dafür kommen wir vor der verbindlichen Offerte vorbei und melden uns für einen Termin. "+
+    "Das müssen Sie nicht auswählen, es ist für diese Arbeiten nötig. Geben Sie unten einfach an, wann es Ihnen passt.</p>");
+  if(g.video.length)info.push('<p class="notice" style="margin-bottom:14px"><strong>Statt Besichtigung: Video oder Bilder:</strong> '+
     esc(subNamen(g.video))+". Laden Sie in Schritt 5 ein kurzes Video (Rundgang) oder Bilder hoch.</p>");
-  if(g.plan.length)info.push('<p class="notice" style="margin-bottom:14px"><strong>Statt Besichtigung – Plan:</strong> '+
+  if(g.plan.length)info.push('<p class="notice" style="margin-bottom:14px"><strong>Statt Besichtigung: Plan:</strong> '+
     esc(subNamen(g.plan))+". Laden Sie in Schritt 5 einen Grundriss- bzw. Situationsplan (Foto oder PDF) hoch.</p>");
   if(!g.noetig.length&&!g.optional.length&&!g.video.length&&!g.plan.length&&g.keine.length)
     info.push('<p class="notice" style="margin-bottom:14px">Für Ihre Auswahl ist <strong>keine Besichtigung</strong> vor der Offerte nötig.</p>');
@@ -1875,7 +1875,7 @@ function renderDesc(){
 }
 /* Anhänge: Bilder werden vor dem Versand automatisch verkleinert
    (max. 1920 px, JPEG), Videos/PDF bleiben unverändert.
-   FormSubmit erlaubt total max. 10 MB pro Anfrage – wir rechnen
+   FormSubmit erlaubt total max. 10 MB pro Anfrage. Wir rechnen
    sicherheitshalber mit 10'000'000 Bytes und blockieren darüber. */
 var MAX_ATTACH_BYTES=10000000,MAX_ATTACH_FILES=10,fileToken=0;
 function fmtMB(bytes){
@@ -1967,9 +1967,9 @@ function renderFiles(){
   total.classList.remove("hidden");
   total.classList.toggle("over",over);
   total.textContent=over?
-    "Anhänge total "+fmtMB(sum)+" – maximal 10 MB erlaubt. Bitte ein grosses Video entfernen oder es kürzer bzw. in tieferer Qualität aufnehmen. Bilder verkleinern wir bereits automatisch.":
+    "Anhänge total "+fmtMB(sum)+". Maximal 10 MB erlaubt. Bitte ein grosses Video entfernen oder es kürzer bzw. in tieferer Qualität aufnehmen. Bilder verkleinern wir bereits automatisch.":
     "Anhänge total: "+fmtMB(sum)+" von max. 10 MB ("+state.attachments.length+
-      (state.attachments.length===1?" Datei":" Dateien")+") – werden beim Absenden automatisch mitgesendet.";
+      (state.attachments.length===1?" Datei":" Dateien")+"). Werden beim Absenden automatisch mitgesendet.";
   if(!over)showErr("#err5","");
 }
 $("#fileInput").addEventListener("change",function(){
@@ -1977,7 +1977,7 @@ $("#fileInput").addEventListener("change",function(){
   this.value=""; /* gleiche Dateien später erneut wählbar */
   if(!picked.length)return;
   var room=MAX_ATTACH_FILES-state.attachments.length;
-  if(room<=0){showErr("#err5","Maximal 10 Dateien möglich – bitte zuerst eine Datei entfernen.");return}
+  if(room<=0){showErr("#err5","Maximal 10 Dateien möglich. Bitte zuerst eine Datei entfernen.");return}
   var files=picked.slice(0,room);
   if(picked.length>room)
     showErr("#err5","Es wurden nur die ersten "+room+" Dateien übernommen (maximal 10 Dateien).");
@@ -2021,7 +2021,7 @@ function totals(){
 function totalLines(){
   var t=totals(),order=["einmalig","pro Einsatz","pro Schnitt","pro Monat","pro Saison","pro Jahr"];
   return order.filter(function(k){return t[k]}).map(function(k){
-    return{label:"Total "+k,text:CHF(t[k].min)+" – "+CHF(t[k].max).replace("CHF ","")+" "+k};
+    return{label:"Total "+k,text:CHF(t[k].min)+" bis "+CHF(t[k].max).replace("CHF ","")+" "+k};
   });
 }
 function renderSummary(){
@@ -2030,13 +2030,13 @@ function renderSummary(){
   var plz=$("#plz").value,ort=$("#ort").value;
   var head=(plz||ort)?'<div class="sum-item"><b>Einsatzort</b><div class="ans">'+esc((plz+" "+ort).trim())+" · Region Zürich</div></div>":"";
   if(!items.length){
-    body.innerHTML=head+'<p class="sum-empty">Wählen Sie links eine Dienstleistung – hier erscheint Ihre Auswahl im Überblick.</p>';
+    body.innerHTML=head+'<p class="sum-empty">Wählen Sie links eine Dienstleistung. Hier erscheint Ihre Auswahl im Überblick.</p>';
     $("#mobileLabel").textContent="Ihre Auswahl";
     $("#mobileSel").textContent="Noch keine Auswahl";return;
   }
   body.innerHTML=head+items.map(function(item){
     var ans=answerLines(item);
-    return '<div class="sum-item"><b>'+esc(item.svc.name)+" – "+esc(item.sub.name)+"</b>"+
+    return '<div class="sum-item"><b>'+esc(item.svc.name)+" · "+esc(item.sub.name)+"</b>"+
       (ans.length?'<div class="ans">'+esc(ans.join(" · "))+"</div>":"")+
       (showPrice?'<div class="pr">'+esc(priceText(priceOf(item)))+"</div>":"")+"</div>";
   }).join("")+
@@ -2067,7 +2067,7 @@ function renderReview(){
   function addRow(k,v,sub){rows.push({k:k,v:v,sub:!!sub})}
   addRow("Einsatzort",($("#plz").value+" "+$("#ort").value).trim()+" (Region Zürich)");
   items.forEach(function(item){
-    addRow(item.svc.name+" – "+item.sub.name,priceText(priceOf(item)));
+    addRow(item.svc.name+" · "+item.sub.name,priceText(priceOf(item)));
     answerLines(item).forEach(function(l){
       var i=l.indexOf(": ");
       addRow(i>0?l.slice(0,i):l,i>0?l.slice(i+2):"",true);
@@ -2079,7 +2079,7 @@ function renderReview(){
   besichtigungLines().forEach(function(l){addRow("Besichtigung / Unterlagen",l)});
   if(state.attachments.length)addRow("Bilder / Videos / Pläne (Anhang)",
     state.attachments.map(function(a){return a.file.name+" ("+fmtMB(a.file.size)+")"}).join(", ")+
-    " – total "+fmtMB(attachmentsTotal())+" von max. 10 MB");
+    ", total "+fmtMB(attachmentsTotal())+" von max. 10 MB");
   var erb=erreichbarText();
   if(erb)addRow("Am besten erreichbar",erb);
   var tl=totalLines();
@@ -2103,7 +2103,7 @@ function validate(step){
       return showErr("#err1","Bitte wählen Sie mindestens eine Dienstleistung.");
     if(!state.preselected&&!/^\d{4}$/.test($("#plz").value)){
       if($("#ort").value.trim()&&ortMatches($("#ort").value).total)
-        return showErr("#err1","Bitte wählen Sie unter dem Ort die passende PLZ aus den Vorschlägen aus – oder geben Sie die 4-stellige PLZ ein.");
+        return showErr("#err1","Bitte wählen Sie unter dem Ort die passende PLZ aus den Vorschlägen aus, oder geben Sie die 4-stellige PLZ ein.");
       return showErr("#err1","Bitte geben Sie die 4-stellige PLZ des Einsatzortes ein oder schreiben Sie den Ort, dann füllen wir die PLZ aus.");
     }
     return showErr("#err1","");
@@ -2144,19 +2144,19 @@ function validate(step){
   }
   if(step===5){
     if(attachmentsOver())
-      return showErr("#err5","Ihre Anhänge sind total "+fmtMB(attachmentsTotal())+" gross – maximal 10 MB sind möglich. "+
+      return showErr("#err5","Ihre Anhänge sind total "+fmtMB(attachmentsTotal())+" gross. Maximal 10 MB sind möglich. "+
         "Bitte entfernen Sie ein grosses Video oder nehmen Sie es kürzer bzw. in tieferer Qualität auf. Bilder verkleinern wir bereits automatisch.");
     return showErr("#err5","");
   }
   if(step===6){
     if(attachmentsOver())
-      return showErr("#err6","Ihre Anhänge in Schritt 5 sind total "+fmtMB(attachmentsTotal())+" gross – maximal 10 MB sind möglich. Bitte gehen Sie zurück zu Schritt 5 und entfernen Sie ein grosses Video.");
+      return showErr("#err6","Ihre Anhänge in Schritt 5 sind total "+fmtMB(attachmentsTotal())+" gross. Maximal 10 MB sind möglich. Bitte gehen Sie zurück zu Schritt 5 und entfernen Sie ein grosses Video.");
     if(!$("#vorname").value.trim()||!$("#nachname").value.trim())
       return showErr("#err6","Bitte Vor- und Nachname eingeben.");
     if(!/^\d{4}$/.test($("#kplz").value)||!$("#kort").value.trim()){
       if($("#kort").value.trim()&&ortMatches($("#kort").value).total&&!/^\d{4}$/.test($("#kplz").value))
-        return showErr("#err6","Bitte wählen Sie unter dem Ort die passende PLZ aus den Vorschlägen aus – oder geben Sie die 4-stellige PLZ ein.");
-      return showErr("#err6","Bitte PLZ (4-stellig) und Ort eingeben – oder Ort schreiben, dann füllen wir die PLZ aus.");
+        return showErr("#err6","Bitte wählen Sie unter dem Ort die passende PLZ aus den Vorschlägen aus, oder geben Sie die 4-stellige PLZ ein.");
+      return showErr("#err6","Bitte PLZ (4-stellig) und Ort eingeben, oder Ort schreiben, dann füllen wir die PLZ aus.");
     }
     if(!/^[+\d][\d\s\/-]{7,}$/.test($("#telefon").value.trim()))
       return showErr("#err6","Bitte eine gültige Telefonnummer eingeben (z. B. 079 123 45 67).");
@@ -2170,7 +2170,7 @@ function validate(step){
 }
 function summaryText(){
   var L=[];
-  L.push("Offertenanfrage – ProTec Facilities GmbH (Region Zürich)","");
+  L.push("Offertenanfrage · ProTec Facilities GmbH (Region Zürich)","");
   L.push("Einsatzort: "+($("#plz").value+" "+$("#ort").value).trim());
   if(objektartNoetig()&&state.single.objektart)L.push("Objektart: "+state.single.objektart);
   if(state.single.kundentyp)L.push("Kundentyp: "+state.single.kundentyp);
@@ -2178,12 +2178,12 @@ function summaryText(){
   L.push("");
   selectedSubs().forEach(function(item){
     var p=priceOf(item);
-    L.push(item.svc.name+" – "+item.sub.name);
+    L.push(item.svc.name+" · "+item.sub.name);
     answerLines(item).forEach(function(l){L.push("  "+l)});
     if(p&&p.note)L.push("  Hinweis: "+p.note);
     L.push("");
   });
-  /* Preisrahmen nur einmal, als Total – nicht nochmals pro Arbeit. */
+  /* Preisrahmen nur einmal, als Total, nicht nochmals pro Arbeit. */
   L.push("Preisrahmen (unverbindlich): "+preisrahmenText());
   L.push("Hinweis: ProTec Facilities GmbH ist nicht MWST-pflichtig. Preise ohne zusätzliche 8.1% MWST.");
   L.push("");
@@ -2212,7 +2212,7 @@ function summaryText(){
    (kein AJAX, reCAPTCHA bleibt aktiv), weil nur so die automatische
    Bestätigungs-Mail an den Kunden (_autoresponse) und die Datei-Anhänge
    funktionieren. _template=table ergibt die übersichtliche Tabelle,
-   jede Angabe ist ein eigenes Feld – zuoberst der Preisrahmen, genau
+   jede Angabe ist ein eigenes Feld, zuoberst der Preisrahmen, genau
    wie er dem Kunden in Schritt 6 angezeigt wurde. */
 function preisrahmenText(){
   var tl=totalLines();
@@ -2225,7 +2225,7 @@ function structuredFields(){
     value=String(value).trim();
     if(value)fields.push([name,value]);
   }
-  add("Preisrahmen",preisrahmenText()+" (unverbindlich – so dem Kunden im Formular angezeigt)");
+  add("Preisrahmen",preisrahmenText()+" (unverbindlich, so dem Kunden im Formular angezeigt)");
   add("Vorname",$("#vorname").value);
   add("Nachname",$("#nachname").value);
   add("email",$("#email").value); /* Feldname "email": nötig für Bestätigungs-Mail + Reply-To */
@@ -2247,7 +2247,7 @@ function structuredFields(){
   add("Am besten erreichbar",(state.multi.erreichbar||[]).join(", "));
   add("Genaue Uhrzeit erreichbar",$("#erreichbarZeit").value);
   /* Links steht nur, was es ist (z. B. «Häufigkeit», «Wie viele Zimmer
-     hat die Wohnung?»), kein «Arbeit 1 – …». Der Preisrahmen steht nur
+     hat die Wohnung?»), kein «Arbeit 1: …». Der Preisrahmen steht nur
      einmal zuoberst; hier bleibt nur sein Hinweis (z. B. was inbegriffen
      ist). Nur bei mehreren Arbeiten kommt der Arbeitsname in Klammern
      dazu, damit gleiche Bezeichnungen nicht doppelt vorkommen und
@@ -2256,7 +2256,7 @@ function structuredFields(){
   items.forEach(function(item){subCounts[item.sub.name]=(subCounts[item.sub.name]||0)+1});
   items.forEach(function(item){
     var p=priceOf(item);
-    var werk=subCounts[item.sub.name]>1?item.svc.name+" – "+item.sub.name:item.sub.name;
+    var werk=subCounts[item.sub.name]>1?item.svc.name+" · "+item.sub.name:item.sub.name;
     var suffix=items.length>1?" ("+werk+")":"";
     add(werk,item.svc.name);
     if(p&&p.note)add("Hinweis"+suffix,p.note);
@@ -2308,8 +2308,8 @@ function submitViaFormSubmit(){
   var auftrag=newAuftragNr();
   window._auftrag=auftrag;
   var subject="Offertenanfrage: "+selectedSubs().map(function(i){return i.sub.name}).join(", ")+
-    " – "+($("#plz").value+" "+$("#ort").value).trim()+
-    (name?" – "+name:"")+" – "+auftrag+" – Preisrahmen "+preisrahmenText();
+    " · "+($("#plz").value+" "+$("#ort").value).trim()+
+    (name?" · "+name:"")+" · "+auftrag+" · Preisrahmen "+preisrahmenText();
   field("_subject",subject);
   field("Offertenanfrage-Nr.",auftrag);
   field("_template","table");
@@ -2324,7 +2324,7 @@ function submitViaFormSubmit(){
     "Wichtig zum Preis: Der im Formular angezeigte Preisrahmen ("+preisrahmenText()+") ist nur eine unverbindliche Preisschätzung zur ersten Orientierung. "+
     "Er ist noch keine Offerte und kein verbindlicher Preis.\n\n"+
     "So geht es weiter: Wir prüfen Ihre Angaben, Bilder, Videos oder Pläne in Ruhe und melden uns innert 1–2 Arbeitstagen persönlich bei Ihnen mit Ihrer verbindlichen, schriftlichen Offerte. "+
-    "Falls nötig, vereinbaren wir vorher eine Besichtigung. Erst mit dieser Offerte entscheiden Sie in aller Ruhe, ob wir für Sie arbeiten dürfen – ganz ohne Verpflichtung.\n\n"+
+    "Falls nötig, vereinbaren wir vorher eine Besichtigung. Erst mit dieser Offerte entscheiden Sie in aller Ruhe, ob wir für Sie arbeiten dürfen, ganz ohne Verpflichtung.\n\n"+
     "Bei Fragen oder wenn es eilt, erreichen Sie uns jederzeit unter 044 597 25 55 oder info@protec-facilities.ch.\n\n"+
     "Nochmals herzlichen Dank für Ihr Vertrauen. Wir melden uns bald bei Ihnen.\n\n"+
     "Freundliche Grüsse\nIhr Team der ProTec Facilities GmbH\nZürichstrasse 3, 8306 Brüttisellen\n"+
@@ -2337,7 +2337,7 @@ function submitViaFormSubmit(){
     field(f[0],f[1],f[0]==="email"?"email":"hidden");
   });
   /* Anhänge als einzelne Datei-Felder (attachment, attachment2, …),
-     total max. 10 MB – vorher geprüft, Bilder bereits verkleinert. */
+     total max. 10 MB, vorher geprüft, Bilder bereits verkleinert. */
   try{
     state.attachments.forEach(function(att,i){
       var input=document.createElement("input");
@@ -2348,7 +2348,7 @@ function submitViaFormSubmit(){
     });
   }catch(e){
     showErr("#err6","Ihre Anhänge konnten in diesem Browser nicht vorbereitet werden. "+
-      "Bitte entfernen Sie die Dateien in Schritt 5 und senden Sie sie uns danach per E-Mail an info@protec-facilities.ch – oder rufen Sie uns an: 044 597 25 55.");
+      "Bitte entfernen Sie die Dateien in Schritt 5 und senden Sie sie uns danach per E-Mail an info@protec-facilities.ch, oder rufen Sie uns an: 044 597 25 55.");
     return false;
   }
   submitting=true;
@@ -2371,7 +2371,7 @@ function submitViaFormSubmit(){
     $("#nextBtn").disabled=false;$("#mobileNext").disabled=false;
     $("#nextBtn").textContent="Unverbindliche Offerte anfordern";
     $("#mobileNext").textContent="Offerte anfordern";
-    $("#sendNote").innerHTML="Beim Absenden wird Ihre Anfrage direkt an <strong>info@protec-facilities.ch</strong> gesendet – inklusive Ihrer Bilder, Videos oder Pläne als Anhang. Sie erhalten automatisch eine Bestätigungs-Mail an Ihre E-Mail-Adresse. Alternativ: <a href=\"tel:+41445972555\">044 597 25 55</a>.";
+    $("#sendNote").innerHTML="Beim Absenden wird Ihre Anfrage direkt an <strong>info@protec-facilities.ch</strong> gesendet, inklusive Ihrer Bilder, Videos oder Pläne als Anhang. Sie erhalten automatisch eine Bestätigungs-Mail an Ihre E-Mail-Adresse. Alternativ: <a href=\"tel:+41445972555\">044 597 25 55</a>.";
     showErr("#err6","Senden hat nicht geklappt. Bitte Verbindung prüfen und nochmals versuchen oder uns anrufen: 044 597 25 55.");
   });
   return true;
