@@ -1,84 +1,98 @@
 <!doctype html>
-<html lang="de">
+<html lang="de-CH">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>Offertenformular ProTec</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>(function(){var e=false;try{e=window.self!==window.top}catch(x){e=true}try{if(new URLSearchParams(location.search).get("embed")==="1")e=true}catch(x){}if(e)document.documentElement.classList.add("embedded")})();</script>
 <style>
 :root{
-  --bg:#eef2f6; --card:#ffffff; --ink:#16283a; --muted:#5b6f82; --line:#d7e0ea;
-  --blue:#0f4c81; --blue2:#1773b8; --blue-soft:#e3eef7; --accent:#f2a007;
-  --ok:#177245; --err:#b3261e; --chip:#f4f7fa; --shadow:0 10px 30px rgba(15,50,85,.10);
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#0d1620;--card:#15222f;--ink:#e8eff6;--muted:#a7b8c8;--line:#2a3c4e;
-  --blue:#7db8e8;--blue2:#4d9bd8;--blue-soft:#1b3045;--chip:#1a2a3a;--shadow:0 10px 30px rgba(0,0,0,.35)}
+  --bg:#FAF8F5; --card:#FFFFFF; --ink:#0F2338; --muted:#5C6B7A; --line:#E6DFD6;
+  --navy:#0F2338; --navy2:#152E47; --copper:#B86B35; --copper2:#C97A42;
+  --copper-soft:#F6EBE3; --navy-soft:#EEF2F6; --ok:#1F7A4D; --err:#B3261E;
+  --chip:#F4F0EA; --shadow:0 12px 32px rgba(15,35,56,.08);
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);
-  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
 button{min-height:44px;cursor:pointer}
-a{color:var(--blue2)}
+a{color:var(--copper)}
 .wrap{max-width:1180px;margin:0 auto;padding:20px 16px 110px}
-.hero{background:linear-gradient(135deg,#0d3d68,#1773b8);color:#fff;border-radius:18px;padding:26px 28px;box-shadow:var(--shadow)}
-.hero .region{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
-  padding:5px 12px;border-radius:999px;font-size:.85rem;font-weight:700;letter-spacing:.02em}
-.hero h1{margin:12px 0 8px;font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.12}
-.hero p{margin:0;max-width:720px;color:#dcebf7;line-height:1.55}
-.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:.92rem;font-weight:600}
-.trust span::before{content:"✓ ";color:var(--accent);font-weight:800}
+.hero{background:linear-gradient(145deg,var(--navy),var(--navy2));color:#fff;border-radius:20px;padding:26px 28px;box-shadow:var(--shadow);
+  border:1px solid rgba(201,122,66,.28)}
+.hero .brand{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.hero .mark{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(201,122,66,.45);
+  display:grid;place-items:center;color:var(--copper2)}
+.hero .mark svg{width:20px;height:20px}
+.hero .brand strong{display:block;font-size:1rem;letter-spacing:-.02em}
+.hero .brand small{display:block;color:var(--copper2);font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+.hero .region{display:inline-block;background:rgba(201,122,66,.16);border:1px solid rgba(201,122,66,.45);
+  padding:5px 12px;border-radius:999px;font-size:.82rem;font-weight:700;letter-spacing:.02em;color:#F6EBE3}
+.hero h1{margin:12px 0 8px;font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.15;letter-spacing:-.03em}
+.hero p{margin:0;max-width:720px;color:#E8EEF4;line-height:1.55}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:.9rem;font-weight:600}
+.trust span{display:inline-flex;align-items:center;gap:6px}
+.trust .ico{width:16px;height:16px;color:var(--copper2);flex:0 0 16px}
 .trust a{color:#fff}
-.steps{display:flex;gap:6px;margin:20px 0 14px;flex-wrap:wrap}
-.step-btn{flex:1 1 120px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 10px;
-  text-align:left;font-size:.85rem;font-weight:600;color:var(--muted);display:flex;gap:8px;align-items:center}
-.step-btn .n{flex:0 0 24px;height:24px;border-radius:50%;background:var(--chip);border:1px solid var(--line);
-  display:grid;place-items:center;font-size:.8rem}
-.step-btn.active{border-color:var(--blue2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--blue2)}
-.step-btn.active .n{background:var(--blue2);color:#fff;border-color:var(--blue2)}
-.step-btn.done .n{background:var(--ok);color:#fff;border-color:var(--ok)}
-.progress{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:18px}
-.progress i{display:block;height:100%;background:var(--blue2);border-radius:99px;transition:width .3s}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.steps{margin:18px 0 8px}
+.step-track{display:flex;align-items:center;justify-content:space-between;gap:0;list-style:none;margin:0;padding:0;
+  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 10px;box-shadow:var(--shadow)}
+.step-track li{flex:1 1 0;display:flex;align-items:center;min-width:0}
+.step-track li:not(:last-child)::after{content:"";flex:1 1 auto;height:2px;background:var(--line);margin:0 4px;border-radius:99px}
+.step-track li.done:not(:last-child)::after,.step-track li.active:not(:last-child)::after{background:var(--copper)}
+.step-btn{flex:0 0 34px;width:34px;height:34px;min-height:34px;border-radius:50%;border:1.5px solid var(--line);
+  background:var(--chip);color:var(--muted);font-weight:800;font-size:.82rem;padding:0;display:grid;place-items:center}
+.step-btn.active{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 0 0 3px var(--copper-soft)}
+.step-btn.done{background:var(--copper);border-color:var(--copper);color:#fff}
+.step-now{margin:10px 2px 0;font-size:.92rem;font-weight:700;color:var(--navy)}
+.progress{height:5px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 16px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--copper),var(--copper2));border-radius:99px;transition:width .3s}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+.layout > *, main, .panel, .upload, .detail-card, .review{min-width:0;max-width:100%}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
-.panel h2{margin:0 0 6px;font-size:1.35rem}
+.panel h2{margin:0 0 6px;font-size:1.32rem;letter-spacing:-.02em;color:var(--navy)}
 .panel .sub{color:var(--muted);margin:0 0 20px;line-height:1.5}
 .hidden{display:none!important}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-.svc{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:16px;text-align:left;display:block;width:100%}
-.svc:hover{border-color:var(--blue2)}
-.svc.sel{border-color:var(--blue2);background:var(--blue-soft)}
-.svc .ic{font-size:1.7rem;line-height:1}
-.svc b{display:block;margin:8px 0 4px;font-size:1.02rem}
+.svc{border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:16px;text-align:left;display:block;width:100%}
+.svc:hover{border-color:var(--copper)}
+.svc.sel{border-color:var(--copper);background:var(--copper-soft)}
+.svc .ic{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--navy-soft);color:var(--navy)}
+.svc.sel .ic{background:var(--navy);color:#fff}
+.svc .ic svg,.ico{width:22px;height:22px;display:block}
+.svc b{display:block;margin:10px 0 4px;font-size:1.02rem;color:var(--navy)}
 .svc small{color:var(--muted);line-height:1.4;display:block}
-.svc .tick{float:right;width:24px;height:24px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;color:#fff;font-weight:800}
-.svc.sel .tick{background:var(--blue2);border-color:var(--blue2)}
-h3.group{margin:24px 0 10px;font-size:1.05rem;display:flex;align-items:center;gap:8px}
+.svc .tick{float:right;width:24px;height:24px;border-radius:7px;border:1.5px solid var(--line);display:grid;place-items:center;color:#fff;font-weight:800}
+.svc.sel .tick{background:var(--copper);border-color:var(--copper)}
+h3.group{margin:24px 0 10px;font-size:1.05rem;display:flex;align-items:center;gap:8px;color:var(--navy)}
+h3.group .ico{width:18px;height:18px;color:var(--copper)}
 h3.group:first-of-type{margin-top:4px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1.5px solid var(--line);background:var(--chip);border-radius:999px;padding:9px 14px;font-size:.92rem;font-weight:600;min-height:40px}
-.chip:hover{border-color:var(--blue2)}
-.chip.sel{background:var(--blue2);border-color:var(--blue2);color:#fff}
+.chip:hover{border-color:var(--copper)}
+.chip.sel{background:var(--navy);border-color:var(--navy);color:#fff}
 .field{margin:0 0 18px}
 .field>label,.field>.flabel{display:block;font-weight:700;margin-bottom:8px;font-size:.96rem}
 .field .help{color:var(--muted);font-size:.85rem;margin-top:6px}
 .ort-suggest{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
 .ort-suggest button{border:1.5px solid var(--line);background:var(--chip);border-radius:999px;padding:7px 12px;font-size:.88rem;font-weight:600;min-height:36px}
-.ort-suggest button:hover{border-color:var(--blue2);background:var(--blue-soft)}
+.ort-suggest button:hover{border-color:var(--copper);background:var(--copper-soft)}
 .ort-suggest .more{color:var(--muted);font-size:.82rem}
 .label-row{display:flex;align-items:flex-start;gap:4px;margin-bottom:8px}
 .label-row>label,.label-row>.flabel{font-weight:700;font-size:.96rem;margin:0;padding-top:3px}
-.help-btn{flex:0 0 22px;width:22px;height:22px;min-height:22px;border-radius:50%;border:1.5px solid var(--blue2);
-  background:var(--card);color:var(--blue2);font-size:.8rem;font-weight:800;line-height:1;padding:0;margin-left:5px;
+.help-btn{flex:0 0 22px;width:22px;height:22px;min-height:22px;border-radius:50%;border:1.5px solid var(--copper);
+  background:var(--card);color:var(--copper);font-size:.8rem;font-weight:800;line-height:1;padding:0;margin-left:5px;
   display:inline-grid;place-items:center;vertical-align:middle}
-.help-btn:hover{background:var(--blue-soft)}
-.help-btn[aria-expanded="true"]{background:var(--blue2);color:#fff}
-.help-btn:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
-.help-panel{background:var(--blue-soft);border-radius:10px;padding:10px 12px;font-size:.88rem;
+.help-btn:hover{background:var(--copper-soft)}
+.help-btn[aria-expanded="true"]{background:var(--copper);color:#fff}
+.help-btn:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+.help-panel{background:var(--copper-soft);border-radius:10px;padding:10px 12px;font-size:.88rem;
   line-height:1.55;margin:0 0 12px;max-width:660px;white-space:pre-line}
 .panel h2 .help-btn{vertical-align:5px}
 h3.group .help-btn{margin-left:2px}
@@ -88,44 +102,47 @@ h3.group .help-btn{margin-left:2px}
 input[type=text],input[type=email],input[type=tel],input[type=date],input[type=time],input[type=number],select,textarea{
   width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:11px 12px;min-height:46px}
 textarea{min-height:110px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--blue2);outline-offset:1px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--copper);outline-offset:1px}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
 .detail-card{border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;background:var(--card)}
-.detail-card>h3{margin:0 0 4px;font-size:1.08rem}
-.detail-card .svcname{color:var(--blue2);font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
-.final-price{background:var(--blue-soft);border-radius:12px;padding:16px;margin:10px 0 6px}
-.final-price span{display:block;font-size:.85rem;font-weight:700;color:var(--muted)}
-.final-price strong{display:block;font-size:1.35rem;margin:3px 0 5px;color:var(--blue)}
-.final-price small{display:block;color:var(--muted);line-height:1.5}
+.detail-card>h3{margin:0 0 4px;font-size:1.08rem;color:var(--navy)}
+.detail-card .svcname{color:var(--copper);font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.final-price{background:var(--navy);color:#fff;border-radius:14px;padding:16px 18px;margin:10px 0 6px}
+.final-price span{display:block;font-size:.82rem;font-weight:700;color:#E8D3C4;letter-spacing:.04em;text-transform:uppercase}
+.final-price strong{display:block;font-size:1.28rem;margin:6px 0 8px;color:#fff;line-height:1.35;overflow-wrap:anywhere}
+.final-price small{display:block;color:#D5DEE8;line-height:1.5}
+.mwst-note{margin:8px 0 12px;padding:10px 12px;border-radius:10px;background:var(--copper-soft);color:var(--navy);
+  font-size:.88rem;line-height:1.5;border:1px solid rgba(184,107,53,.25)}
 .err-msg{color:var(--err);font-weight:600;font-size:.9rem;margin-top:8px}
-.notice{background:var(--blue-soft);border-radius:12px;padding:14px 16px;line-height:1.55;font-size:.94rem}
+.notice{background:var(--navy-soft);border-radius:12px;padding:14px 16px;line-height:1.55;font-size:.94rem}
 aside.summary{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;
   padding:20px;box-shadow:var(--shadow)}
-aside.summary h2{margin:0 0 4px;font-size:1.1rem}
+aside.summary h2{margin:0 0 4px;font-size:1.1rem;color:var(--navy)}
 aside.summary .hint{color:var(--muted);font-size:.85rem;line-height:1.45;margin:0 0 14px}
 .sum-item{border-top:1px solid var(--line);padding:10px 0}
 .sum-item b{font-size:.95rem}
-.sum-item .ans{color:var(--muted);font-size:.83rem;line-height:1.45;margin-top:2px}
-.sum-item .pr{font-weight:800;color:var(--blue);margin-top:3px;font-size:.95rem}
-@media (prefers-color-scheme:dark){.sum-item .pr{color:var(--blue)}}
+.sum-item .ans{color:var(--muted);font-size:.83rem;line-height:1.45;margin-top:2px;overflow-wrap:anywhere}
+.sum-item .pr{font-weight:800;color:var(--copper);margin-top:3px;font-size:.95rem}
 .sum-total{border-top:2px solid var(--line);margin-top:8px;padding-top:12px}
 .sum-total div{display:flex;justify-content:space-between;gap:10px;font-weight:800;padding:3px 0}
+.sum-total span:last-child{text-align:right;overflow-wrap:anywhere}
 .sum-empty{color:var(--muted);font-size:.92rem;line-height:1.5}
 .nav{display:flex;gap:12px;margin-top:22px}
 .btn{border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:12px 22px;font-weight:700;min-height:50px}
-.btn.primary{background:var(--blue2);border-color:var(--blue2);color:#fff;flex:1}
-.btn.primary:hover{background:var(--blue)}
+.btn.primary{background:var(--copper);border-color:var(--copper);color:#fff;flex:1}
+.btn.primary:hover{background:var(--navy);border-color:var(--navy)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;line-height:1.5;cursor:pointer}
-.check input{width:22px;height:22px;flex:0 0 22px;margin-top:1px;accent-color:var(--blue2)}
-.upload{border:2px dashed var(--line);border-radius:14px;padding:20px;text-align:center;color:var(--muted)}
-.upload input{margin-top:10px;max-width:100%}
+.check input{width:22px;height:22px;flex:0 0 22px;margin-top:1px;accent-color:var(--copper)}
+.check a{font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.upload{border:2px dashed var(--line);border-radius:14px;padding:20px;text-align:center;color:var(--muted);background:#FFFcf9}
+.upload input{margin-top:10px;max-width:100%;width:100%}
 .thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .thumbs figure{margin:0;width:96px}
 .thumbs img,.thumbs video{width:96px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#000}
 .detail-card .subinfo{background:var(--chip);border-radius:10px;padding:10px 12px;font-size:.9rem;line-height:1.5;margin:8px 0 14px}
-.detail-card .subinfo.noetig{background:var(--blue-soft)}
+.detail-card .subinfo.noetig{background:var(--copper-soft)}
 .thumbs figcaption{font-size:.72rem;color:var(--muted);word-break:break-all;margin-top:3px}
 .fileline{font-size:.88rem;padding:6px 0;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center;justify-content:space-between;text-align:left}
 .file-remove{border:1.5px solid var(--line);background:var(--card);border-radius:8px;padding:4px 10px;font-size:.8rem;font-weight:700;min-height:36px;flex:0 0 auto}
@@ -133,29 +150,45 @@ aside.summary .hint{color:var(--muted);font-size:.85rem;line-height:1.45;margin:
 .thumbs .file-remove{width:100%;margin-top:4px}
 .file-total{margin-top:12px;font-weight:700;font-size:.92rem;color:var(--ok)}
 .file-total.over{color:var(--err)}
-.sent-banner{margin:16px 0 0;background:var(--blue-soft);border:1.5px solid var(--blue2);border-radius:14px;padding:16px 18px;line-height:1.55}
-.sent-banner strong{color:var(--blue)}
-.review h3{margin:18px 0 6px;font-size:1rem}
-.review .row{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-top:1px solid var(--line);font-size:.94rem}
-.review .row span:first-child{color:var(--muted)}
-.review .row span:last-child{text-align:right;font-weight:600}
-.editlink{background:none;border:none;color:var(--blue2);font-weight:700;padding:4px 0;min-height:36px}
-.sources{color:var(--muted);font-size:.82rem;line-height:1.6;margin-top:18px}
+.sent-banner{margin:16px 0 0;background:var(--copper-soft);border:1.5px solid var(--copper);border-radius:14px;padding:16px 18px;line-height:1.55}
+.sent-banner strong{color:var(--navy)}
+.review{max-width:100%}
+.review h3{margin:18px 0 6px;font-size:1rem;color:var(--navy)}
+.review .row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:8px 16px;padding:8px 0;
+  border-top:1px solid var(--line);font-size:.92rem;align-items:start}
+.review .row span:first-child{color:var(--muted);overflow-wrap:anywhere;line-height:1.4}
+.review .row span:last-child{text-align:right;font-weight:650;overflow-wrap:anywhere;line-height:1.4}
+.review .row.sub{padding-left:10px}
+.review .row.sub span:first-child{font-size:.86rem}
+.editlink{background:none;border:none;color:var(--copper);font-weight:700;padding:4px 0;min-height:36px}
 .mobile-bar{display:none}
+.embedded .hero{display:none}
+.embedded .wrap{max-width:none;padding:8px 10px 24px}
+.embedded .layout{grid-template-columns:1fr}
+.embedded aside.summary{position:static}
+.embedded .panel{padding:16px}
+.embedded .steps{margin-top:4px}
 @media (max-width:900px){
   .layout{grid-template-columns:1fr}
   aside.summary{position:static;order:2}
   .cols,.cols3{grid-template-columns:1fr}
   .panel{padding:18px}
   .hero{padding:20px}
-  .step-btn{flex:1 1 30%;font-size:.78rem;padding:8px}
   .wrap{padding-bottom:170px}
   .mobile-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);
     border-top:1px solid var(--line);padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    gap:12px;align-items:center;box-shadow:0 -6px 20px rgba(0,0,0,.12)}
-  .mobile-bar .mp{flex:1;font-size:.85rem;line-height:1.35}
-  .mobile-bar .mp b{display:block;font-size:1rem;color:var(--blue)}
+    gap:12px;align-items:center;box-shadow:0 -6px 20px rgba(15,35,56,.12)}
+  .mobile-bar .mp{flex:1;font-size:.85rem;line-height:1.35;min-width:0}
+  .mobile-bar .mp b{display:block;font-size:1rem;color:var(--navy);overflow-wrap:anywhere}
   .mobile-bar .btn{flex:0 0 auto}
+}
+@media (max-width:560px){
+  .wrap{padding:12px 10px 160px}
+  .hero{padding:16px;border-radius:16px}
+  .step-btn{flex-basis:30px;width:30px;height:30px;min-height:30px;font-size:.75rem}
+  .review .row{grid-template-columns:1fr;gap:2px}
+  .review .row span:last-child{text-align:left}
+  .grid{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -163,16 +196,20 @@ aside.summary .hint{color:var(--muted);font-size:.85rem;line-height:1.45;margin:
 <body>
 <div class="wrap">
   <header class="hero">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg></span>
+      <span><strong>ProTec Facilities GmbH</strong><small>Brüttisellen</small></span>
+    </div>
     <span class="region">In der Region Zürich im Einsatz</span>
     <h1>Offerte anfordern – mit Preisrahmen</h1>
     <p>Wählen Sie eine oder mehrere Dienstleistungen, beantworten Sie ein paar Fragen mit konkreten Zahlen
     und sehen Sie am Schluss Ihren unverbindlichen Preisrahmen. Den genauen Preis erhalten Sie mit unserer Offerte –
     je nach Zustand, Verschmutzung und Aufwand vor Ort kann er abweichen.</p>
     <div class="trust">
-      <span>Kostenlos &amp; unverbindlich</span>
-      <span>Rückmeldung innert 1–2 Arbeitstagen</span>
-      <span><a href="tel:+41445972555">044 597 25 55</a></span>
-      <span><a href="mailto:info@protec-facilities.ch">info@protec-facilities.ch</a></span>
+      <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>Kostenlos &amp; unverbindlich</span>
+      <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/></svg>Rückmeldung innert 1–2 Arbeitstagen</span>
+      <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 6a2 2 0 0 1 2-2z"/></svg><a href="tel:+41445972555">044 597 25 55</a></span>
+      <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/></svg><a href="mailto:info@protec-facilities.ch">info@protec-facilities.ch</a></span>
     </div>
   </header>
 
@@ -184,7 +221,7 @@ aside.summary .hint{color:var(--muted);font-size:.85rem;line-height:1.45;margin:
     <a href="mailto:info@protec-facilities.ch">info@protec-facilities.ch</a>.
   </div>
 
-  <nav class="steps" id="stepNav" aria-label="Schritte"></nav>
+  <nav class="steps" aria-label="Schritte"><ol class="step-track" id="stepNav"></ol><p class="step-now" id="stepNow"></p></nav>
   <div class="progress"><i id="progBar" style="width:16%"></i></div>
 
   <div class="layout">
@@ -298,7 +335,7 @@ aside.summary .hint{color:var(--muted);font-size:.85rem;line-height:1.45;margin:
         <div class="review" id="review"></div>
 
         <label class="check" data-help="Wir verwenden Ihre Angaben nur, um Ihre Anfrage zu bearbeiten und Ihnen eine Offerte zu erstellen. Ohne diese Bestätigung dürfen wir die Anfrage nicht bearbeiten."><input type="checkbox" id="datenschutz">
-          <span>Ich habe die Datenschutzerklärung gelesen und bin mit der Verarbeitung meiner Angaben zur
+          <span>Ich habe die <a href="https://www.protec-facilities.ch/datenschutz.html" target="_blank" rel="noopener" onclick="event.stopPropagation()">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Angaben zur
           Offertenerstellung einverstanden. <span class="req">*</span></span></label>
         <label class="check" data-help="Freiwillig: Gelegentlich Informationen und Angebote von ProTec per E-Mail. Abmelden ist jederzeit möglich."><input type="checkbox" id="newsletter">
           <span>Ich möchte gelegentlich Informationen von ProTec erhalten (optional).</span></label>
@@ -306,19 +343,17 @@ aside.summary .hint{color:var(--muted);font-size:.85rem;line-height:1.45;margin:
         <div class="notice" id="sendNote">Beim Absenden wird Ihre Anfrage direkt an
           <strong>info@protec-facilities.ch</strong> gesendet – inklusive Ihrer Bilder, Videos oder Pläne als Anhang.
           Sie erhalten automatisch eine Bestätigungs-Mail an Ihre E-Mail-Adresse.
-          Sie erhalten danach eine Eingangsbestätigung per E-Mail.
           Alternativ: <a href="tel:+41445972555">044 597 25 55</a>.</div>
       </section>
 
       <div class="nav">
-        <button class="btn hidden" id="backBtn" type="button">← Zurück</button>
-        <button class="btn primary" id="nextBtn" type="button">Weiter →</button>
+        <button class="btn hidden" id="backBtn" type="button">Zurück</button>
+        <button class="btn primary" id="nextBtn" type="button">Weiter</button>
       </div>
       <div class="nav hidden" id="finalBtns">
         <button class="btn" id="copyBtn" type="button">Zusammenfassung kopieren</button>
         <button class="btn" id="downloadBtn" type="button">Als Textdatei speichern</button>
       </div>
-      <p class="sources hidden" id="sources"></p>
     </main>
 
     <aside class="summary" aria-live="polite">
@@ -331,7 +366,7 @@ aside.summary .hint{color:var(--muted);font-size:.85rem;line-height:1.45;margin:
 
 <div class="mobile-bar">
   <div class="mp"><span id="mobileLabel">Ihre Auswahl</span><b id="mobileSel">Noch keine Auswahl</b></div>
-  <button class="btn primary" id="mobileNext" type="button">Weiter →</button>
+  <button class="btn primary" id="mobileNext" type="button">Weiter</button>
 </div>
 
 <!-- Server-Versand über FormSubmit an info@protec-facilities.ch.
@@ -378,7 +413,7 @@ function treppenPreis(a){
 function winterPreis(a){
   var fl=v(a,"flaeche"); if(!fl)return null;
   var f=lab(a,"salz")==="durch ProTec"?1.15:1;
-  return range(Math.max(450,fl*2.5*f),Math.max(700,fl*4.5*f),"pro Saison","Pauschale Nov.–März, Einsätze nach Bedarf");
+  return range(Math.max(650,fl*2.5*f),Math.max(950,fl*4.5*f),"pro Saison","Pauschale Nov.–März, Einsätze nach Bedarf, Mindestpauschale CHF 650–950");
 }
 function spielPreis(a){
   var g=v(a,"geraete"),f=v(a,"kontrolle",4); if(!g)return null;
@@ -395,8 +430,19 @@ var SPIEL_F=[F("geraete","Anzahl Spielgeräte",O(["1–3",2],["4–6",5],["über
   F("kontrolle","Kontrolle",O(["monatlich",12],["quartalsweise",4],["jährlich",1],["einmalig",1]),true)];
 
 /* ---------- Dienstleistungen & Unterpunkte ---------- */
+
+function svgIcon(inner){
+  return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+inner+"</svg>";
+}
+var ICONS={
+  hauswartung:svgIcon('<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/>'),
+  reinigung:svgIcon('<path d="M12 3l1.2 3.6L17 8l-3.8 1.2L12 13l-1.2-3.8L7 8l3.8-1.4L12 3z"/><path d="M5 16h14"/><path d="M7 20h10"/>'),
+  garten:svgIcon('<path d="M12 21V11"/><path d="M12 11c0-5 4-8 8-8-1 6-4 8-8 8z"/><path d="M12 14c0-4-3-7-7-7 1 5 3 7 7 7z"/>'),
+  maler:svgIcon('<path d="M4 20h7"/><path d="M14 4l6 6-8 8H6v-6l8-8z"/><path d="M13 5l6 6"/>'),
+  sonstiges:svgIcon('<path d="M5 6h14v9H8l-3 3V6z"/>')
+};
 var SERVICES=[
-{id:"hauswartung",name:"Hauswartung",icon:"🏢",desc:"Liegenschaftsbetreuung, Kontrollen, Winterdienst, Pikett",subs:[
+{id:"hauswartung",name:"Hauswartung",icon:ICONS.hauswartung,desc:"Liegenschaftsbetreuung, Kontrollen, Winterdienst, Pikett",subs:[
  {id:"liegenschaft",name:"Liegenschaftsbetreuung",fields:[
    F("wohnungen","Anzahl Wohnungen / Einheiten",WOHNUNGEN,true),
    F("gebaeude","Anzahl Gebäude",O(["1",1],["2",2],["3–5",4],["über 5",7])),
@@ -406,8 +452,8 @@ var SERVICES=[
    F("dauer","Vertragsdauer",O(["einmalig",1],["1 Jahr",1],["mehrjährig",1],["offen",1]))],
   price:function(a){var w=v(a,"wohnungen"),p=v(a,"praesenz",1);if(!w)return null;
     var proWhg=35+p*16,zusatz=v(a,"aussen")*0.03;
-    var min=Math.max(250,w*proWhg*0.9)+zusatz,max=Math.max(420,w*proWhg*1.35)+zusatz*1.5;
-    return range(min,max,"pro Monat","Markt ca. CHF 40–90 pro Wohnung und Monat, je nach Präsenz und Umfang")}},
+    var min=Math.max(320,w*proWhg*0.9)+zusatz,max=Math.max(480,w*proWhg*1.35)+zusatz*1.5;
+    return range(min,max,"pro Monat","Mindestpauschale CHF 320–480 pro Monat, je nach Präsenz und Umfang")}},
  {id:"technik",name:"Technische Kontrollen",fields:[
    M("anlagen","Anlagen",O(["Heizung",1],["Lüftung",1],["Klima",1],["Sanitär / Warmwasser",1],["Elektro",1],["Lift",1],["Brandschutz",1],["Sicherheit",1],["Photovoltaik",1],["Gebäudeautomation",1],["Sonstiges",1])),
    F("intervall","Kontrollintervall",O(["1× jährlich",1],["2× jährlich",2],["quartalsweise",4],["monatlich",12],["Beratung gewünscht",2]),true),
@@ -419,11 +465,11 @@ var SERVICES=[
   price:function(a){var n=(a.anlagen?a.anlagen.length:0)||1,i=v(a,"intervall",2),f=v(a,"anliegen",1);
     return range(n*i*110*f,n*i*190*f,"pro Jahr","Kontrollen mit Protokoll; Spezialisten-Service und Reparaturen separat")}},
  {id:"reparaturen",name:"Reparaturen",fields:[
-   M("art","Art der Reparatur",O(["Sanitär",1],["Elektro",1],["Schreiner",1],["Schlosser / Türen",1],["Maler-Ausbeserung",1],["Sonstiges",1])),
+   M("art","Art der Reparatur",O(["Sanitär",1],["Elektro",1],["Schreiner",1],["Schlosser / Türen",1],["Maler-Ausbesserung",1],["Sonstiges",1])),
    F("anzahl","Anzahl Reparaturen",O(["1",1],["2–3",2.5],["4–10",7],["über 10",14],["laufend nach Bedarf",6]),true),
    F("dringend","Dringlichkeit",O(["sofort",1.25],["innert 1 Woche",1],["planbar",0.95]))],
   price:function(a){var n=v(a,"anzahl"),d=v(a,"dringend",1);if(!n)return null;
-    var std=Math.max(1,n*0.9);return range(Math.max(130,std*80*d),Math.max(200,std*110*d),"einmalig","zzgl. Material; Stundensatz CHF 80–110 (Handwerker-Markt CHF 70–150)")}},
+    var std=Math.max(1,n*0.9);return range(Math.max(130,std*85*d),Math.max(200,std*115*d),"einmalig","zzgl. Material; Stundensatz CHF 85–115")}},
  {id:"mieterwechsel",name:"Mieterwechsel und Abnahmen",fields:[
    F("wechsel","Anzahl Wechsel pro Jahr",O(["1",1],["2–5",3.5],["6–10",8],["11–20",15],["über 20",26]),true),
    YN("protokoll","Abnahmen mit Protokoll"),
@@ -459,7 +505,7 @@ var SERVICES=[
     return range(base*f*wf*0.8,base*f*wf*1.3,"pro Monat","Bereitschaftspauschale; Einsätze vor Ort nach Aufwand")}},
  {id:"sonst_hw",name:"Sonstiges / Weiss nicht – bitte beraten",fields:[],price:function(){return null}}
 ]},
-{id:"reinigung",name:"Reinigung",icon:"🧽",desc:"Unterhalt, Umzug mit Abgabegarantie, Fenster, Spezial",subs:[
+{id:"reinigung",name:"Reinigung",icon:ICONS.reinigung,desc:"Unterhalt, Umzug mit Abgabegarantie, Fenster, Spezial",subs:[
  {id:"unterhalt",name:"Unterhaltsreinigung Wohnung",fields:[
    F("flaeche","Wohnfläche",FLAECHE_WOHN,true),
    F("baeder","Bäder / WCs",BAEDER),
@@ -468,10 +514,10 @@ var SERVICES=[
    F("mittel","Reinigungsmittel",O(["durch ProTec",1],["vorhanden",0]))],
   price:function(a){var fl=v(a,"flaeche");if(!fl)return null;
     var std=Math.max(2,fl/30+v(a,"baeder",1)*0.4);var z=v(a,"zustand",1);
-    var f=lab(a,"haeufigkeit");var note="ca. "+std.toFixed(1).replace(".",",")+" Std. pro Einsatz à CHF 44–54";
+    var f=lab(a,"haeufigkeit");var note="ca. "+std.toFixed(1).replace(".",",")+" Std. pro Einsatz à CHF 48–60";
     if(f&&f!=="einmalig"){var fq=v(a,"haeufigkeit",1);
-      return range(std*44*z*fq,std*54*z*fq,"pro Monat",note+" · pro Einsatz ca. "+CHF(std*40*z)+"–"+CHF(std*50*z).replace("CHF ",""))}
-    return range(std*44*z,std*54*z,"pro Einsatz",note)}},
+      return range(std*48*z*fq,std*60*z*fq,"pro Monat",note+" · pro Einsatz ca. "+CHF(std*48*z)+"–"+CHF(std*60*z).replace("CHF ",""))}
+    return range(std*48*z,std*60*z,"pro Einsatz",note)}},
  {id:"umzug",name:"Umzugs- und Endreinigung",
   note:"Küche inkl. Geräte, Fenster und die ersten fünf Storen sind bei der Endreinigung inbegriffen. Hat die Wohnung mehr Storen, ist der zusätzliche Aufwand im Preisrahmen berücksichtigt.",
   fields:[
@@ -502,7 +548,7 @@ var SERVICES=[
    F("grund","Grund",O(["Frühjahrsputz",1],["nach Renovation",1.25],["stark verschmutzt",1.4],["Sonstiges",1.1]),true)],
   price:function(a){var fl=v(a,"flaeche");if(!fl)return null;
     var std=Math.max(4,fl/11+Math.max(0,v(a,"baeder",1)-1)*0.7)*v(a,"grund",1);
-    return range(std*47,std*60,"einmalig","Intensivreinigung inkl. Küche und Bad, ca. CHF 47–60 pro Std.")}},
+    return range(std*52,std*65,"einmalig","Intensivreinigung inkl. Küche und Bad, ca. CHF 52–65 pro Std.")}},
  {id:"buero",name:"Unterhaltsreinigung Büro / Gewerbe",fields:[
    F("flaeche","Fläche",O(["bis 50 m²",40],["51–100 m²",75],["101–200 m²",150],["201–400 m²",300],["401–800 m²",600],["801–1’500 m²",1150],["über 1’500 m²",2000]),true),
    F("wc","WC-Anlagen",O(["1",1],["2",2],["3–4",3.5],["über 4",6])),
@@ -510,7 +556,8 @@ var SERVICES=[
    YN("material","Verbrauchsmaterial inklusive")],
   price:function(a){var fl=v(a,"flaeche");if(!fl)return null;
     var std=Math.max(1.5,fl/75)+Math.max(0,v(a,"wc",1)-1)*0.15;var f=v(a,"haeufigkeit",4.33);
-    return range(std*46*f,std*58*f,"pro Monat","ca. "+CHF(std*46)+"–"+CHF(std*58).replace("CHF ","")+" pro Einsatz")}},
+    var pmin=Math.max(95,std*46),pmax=Math.max(125,std*58);
+    return range(pmin*f,pmax*f,"pro Monat","ca. "+CHF(pmin)+"–"+CHF(pmax).replace("CHF ","")+" pro Einsatz, mindestens CHF 95–125")}},
  {id:"bauend",name:"Bauendreinigung",fields:[
    F("flaeche","Fläche",O(["bis 50 m²",40],["51–100 m²",75],["101–200 m²",150],["201–400 m²",300],["401–800 m²",600],["801–1’500 m²",1150],["über 1’500 m²",2000]),true),
    F("etappe","Bauetappe",O(["Rohbau",0.5],["Ausbau",1],["bezugsfertig",1.3]),true)],
@@ -522,7 +569,7 @@ var SERVICES=[
    F("seite","Seiten",O(["innen und aussen",1],["nur innen",0.6],["nur aussen",0.65]),true)],
   price:function(a){var n=v(a,"anzahl");if(!n)return null;
     var f=v(a,"seite",1)*v(a,"zugang",1);
-    return range(Math.max(150,n*24*f),Math.max(200,n*38*f),"pro Einsatz","beidseitig inkl. Rahmen und Simse, ca. CHF 24–38 pro Fenster")}},
+    return range(Math.max(150,n*28*f),Math.max(200,n*42*f),"pro Einsatz","beidseitig inkl. Rahmen und Simse, ca. CHF 28–42 pro Fenster")}},
  {id:"treppen_r",name:"Treppenhausreinigung",fields:TREPPEN_F,price:treppenPreis},
  {id:"tiefgarage",name:"Tiefgaragenreinigung",fields:[
    F("flaeche","Fläche",O(["bis 250 m²",180],["251–500 m²",375],["501–1’000 m²",750],["1’001–2’500 m²",1750],["über 2’500 m²",3400]),true),
@@ -531,10 +578,11 @@ var SERVICES=[
     var eff=fl<=1000?fl:(fl<=2000?1000+(fl-1000)*0.55:1550+(fl-2000)*0.3);
     return range(Math.max(450,eff*1.6),Math.max(600,eff*2.5),"pro Einsatz","Maschinenreinigung inkl. Rampen und Gehwege")}},
  {id:"storen",name:"Storenreinigung",fields:[
-   F("anzahl","Anzahl Storen / Rollläden",O(["1–5",3],["6–10",8],["11–20",15],["über 20",28]),true),
+   F("rollladen","Wie viele Rollladenstoren sollen gereinigt werden?",O(["keine",0],["1–5",3],["6–10",8],["11–20",15],["über 20",25]),true),
+   F("lamellen","Wie viele Lamellenstoren sollen gereinigt werden?",O(["keine",0],["1–5",3],["6–10",8],["11–20",15],["über 20",25]),true),
    F("hoehe","Stockwerk",O(["Erdgeschoss",1],["1.–2. OG",1.15],["3.–4. OG",1.35],["5. OG und höher",1.6]))],
-  price:function(a){var n=v(a,"anzahl");if(!n)return null;var f=v(a,"hoehe",1);
-    return range(Math.max(120,n*8*f),Math.max(150,n*15*f),"pro Einsatz","ca. CHF 8–15 pro Store, je nach Stockwerk")}},
+  price:function(a){var nr=v(a,"rollladen")||0,nl=v(a,"lamellen")||0;if(!nr&&!nl)return null;var f=v(a,"hoehe",1);
+    return range(Math.max(160,(nr*10+nl*18)*f),Math.max(220,(nr*18+nl*30)*f),"pro Einsatz","Rollladen CHF 10–18, Lamellenstoren CHF 18–30 pro Store, Mindestauftrag CHF 160–220")}},
  {id:"hochdruck",name:"Hochdruckreinigung",fields:[
    F("flaeche","Fläche",O(["bis 20 m²",15],["21–50 m²",35],["51–100 m²",75],["101–250 m²",175],["über 250 m²",340]),true),
    F("belag","Belag",O(["Verbundstein",1],["Beton",1],["Naturstein",1.2],["Holzdeck",1.25],["Sonstiges",1.1])),
@@ -560,13 +608,13 @@ var SERVICES=[
     return range(Math.max(550,fl*14*f),Math.max(950,fl*28*f),"einmalig","Nur Reinigung, ohne Trocknung oder Sanierung; Endpreis nach Besichtigung / Fotos")}},
  {id:"sonst_r",name:"Sonstiges / Weiss nicht – bitte beraten",fields:[],price:function(){return null}}
 ]},
-{id:"garten",name:"Gartenpflege",icon:"🌿",desc:"Rasen, Hecken, Bäume, Beete, Saisonarbeiten",subs:[
+{id:"garten",name:"Gartenpflege",icon:ICONS.garten,desc:"Rasen, Hecken, Bäume, Beete, Saisonarbeiten",subs:[
  {id:"rasen",name:"Rasenpflege",fields:[
    F("flaeche","Rasenfläche",O(["bis 50 m²",35],["51–100 m²",75],["101–250 m²",175],["251–500 m²",375],["501–1’000 m²",750],["über 1’000 m²",1400]),true),
    M("arbeiten","Arbeiten",O(["Mähen",1],["Vertikutieren",1],["Aerifizieren",1],["Düngen",1],["Nachsaat",1]))],
   price:function(a){var fl=v(a,"flaeche");if(!fl)return null;
     var extra=1+0.45*Math.max(0,((a.arbeiten?a.arbeiten.length:1)-1));
-    return range(Math.max(50,fl*0.28*extra),Math.max(80,fl*0.48*extra),"pro Schnitt","inkl. Kanten schneiden, Grünabfuhr nach Vereinbarung")}},
+    return range(Math.max(95,fl*0.28*extra),Math.max(135,fl*0.48*extra),"pro Schnitt","inkl. Kanten schneiden, Grünabfuhr nach Vereinbarung, Mindestpauschale CHF 95–135")}},
  {id:"hecke",name:"Heckenschnitt",fields:[
    F("laenge","Heckenlänge",O(["bis 5 m",4],["6–10 m",8],["11–20 m",15],["21–40 m",30],["41–80 m",60],["über 80 m",110]),true),
    F("hoehe","Heckenhöhe",O(["bis 1 m",0.8],["1.1–1.5 m",1],["1.6–2 m",1.25],["2.1–3 m",1.6],["über 3 m",2.1]),true),
@@ -617,7 +665,7 @@ var SERVICES=[
  {id:"winter_g",name:"Winterdienst",fields:WINTER_F,price:winterPreis},
  {id:"sonst_g",name:"Sonstiges / Weiss nicht – bitte beraten",fields:[],price:function(){return null}}
 ]},
-{id:"maler",name:"Maler und Gipser",icon:"🎨",desc:"Innen- und Aussenanstrich, Fassade, Gipserarbeiten",subs:[
+{id:"maler",name:"Maler und Gipser",icon:ICONS.maler,desc:"Innen- und Aussenanstrich, Fassade, Gipserarbeiten",subs:[
  {id:"innen",name:"Innenanstrich",
   note:"Abdecken und Bodenschutz sind inbegriffen. Gerechnet wird mit zwei Anstrichen inkl. Material.",
   fields:[
@@ -670,7 +718,7 @@ var SERVICES=[
     return range(Math.max(300,w*(9+s*17)),Math.max(460,w*(16+s*26)),"einmalig",s?"inkl. neu streichen":"nur Entfernen und Vorbereiten")}},
  {id:"sonst_m",name:"Sonstiges / Weiss nicht – bitte beraten",fields:[],price:function(){return null}}
 ]},
-{id:"sonstiges",name:"Sonstiges",icon:"💬",desc:"Etwas anderes – beschreiben Sie es uns",subs:[
+{id:"sonstiges",name:"Sonstiges",icon:ICONS.sonstiges,desc:"Etwas anderes – beschreiben Sie es uns",subs:[
  {id:"sonst_allg",name:"Sonstiges / Beratung gewünscht",fields:[
    T("was","Worum geht es?","z. B. Reparatur, Spezialauftrag …")],price:function(){return null}}
 ]}
@@ -845,7 +893,8 @@ var HELP_SUB={
  "container:anzahl":"Wie viele Container müssen bereitgestellt und zurückgestellt werden? Zählen Sie alle Container der Liegenschaft zusammen.",
  "fenster:anzahl":"Wie viele Fenster sollen gereinigt werden? Zählen Sie jedes Fenster einzeln, grosse Fensterfronten ungefähr als mehrere Fenster.",
  "fenster:zugang":"Wie kommen wir an die Fenster heran – von innen, mit einer Leiter oder nur mit Gerüst bzw. Hebebühne?",
- "storen:anzahl":"Wie viele Storen oder Rollläden sollen gereinigt werden? Zählen Sie jede Store einzeln.",
+ "storen:rollladen":"Rollladenstoren sind die Storen, die man mit einer Kurbel oder einem Gurt nach oben zieht. Zählen Sie jeden Rollladen einzeln. Wenn keine Rollladenstoren gereinigt werden sollen, wählen Sie «keine».",
+ "storen:lamellen":"Lamellenstoren sind die Storen mit den feinen, verstellbaren Lamellen. Zählen Sie jede Lamellenstore einzeln. Wenn keine Lamellenstoren gereinigt werden sollen, wählen Sie «keine».",
  "storen:hoehe":"In welchem Stockwerk sind die Storen? Wählen Sie das höchste betroffene Stockwerk.",
  "baum:anzahl":"Wie viele Bäume sollen gepflegt oder geschnitten werden?",
  "baum:hoehe":"Wie hoch ist der grösste Baum ungefähr, von Boden bis Baumkrone? Schätzen genügt.",
@@ -1414,7 +1463,7 @@ var PLZ_DATA=
 "9655:Stein SG|9656:Alt St. Johann|9657:Unterwasser|9658:Wildhaus";
 var PLZ_ORT={},ORT_ENTRIES=[];
 function normOrt(s){
-  return (s||"").toLowerCase().replace(/ß/g,"ss").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+  return (s||"").toLowerCase().replace(/\u00df/g,"ss").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
     .replace(/ae/g,"a").replace(/oe/g,"o").replace(/ue/g,"u")
     .replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");
 }
@@ -1554,17 +1603,18 @@ function plzHelpUpdate(){
 function renderNav(){
   $("#stepNav").innerHTML=STEP_NAMES.map(function(n,i){
     var s=i+1,cls=s===state.step?"active":(s<state.step?"done":"");
-    return '<button type="button" class="step-btn '+cls+'" data-goto="'+s+'"><span class="n">'+(s<state.step?"✓":s)+'</span>'+esc(n)+'</button>';
+    var mark=s<state.step?"✓":String(s);
+    return '<li class="'+cls+'"><button type="button" class="step-btn '+cls+'" data-goto="'+s+'" aria-label="Schritt '+s+': '+esc(n)+'" aria-current="'+(s===state.step?"step":"false")+'">'+mark+'</button></li>';
   }).join("");
   $$("#stepNav [data-goto]").forEach(function(b){b.onclick=function(){
     var t=+b.getAttribute("data-goto"); if(t<state.step)goTo(t);}});
+  $("#stepNow").textContent="Schritt "+state.step+" von 6 · "+STEP_NAMES[state.step-1];
   $("#progBar").style.width=(state.step/6*100)+"%";
   $$(".step-panel").forEach(function(p){p.classList.toggle("hidden",+p.getAttribute("data-step")!==state.step)});
   $("#backBtn").classList.toggle("hidden",state.step===1);
-  $("#nextBtn").textContent=state.step===6?"Unverbindliche Offerte anfordern ✉":"Weiter →";
-  $("#mobileNext").textContent=state.step===6?"Offerte anfordern ✉":"Weiter →";
+  $("#nextBtn").textContent=state.step===6?"Unverbindliche Offerte anfordern":"Weiter";
+  $("#mobileNext").textContent=state.step===6?"Offerte anfordern":"Weiter";
   $("#finalBtns").classList.toggle("hidden",state.step!==6);
-  $("#sources").classList.toggle("hidden",state.step!==6);
   if(state.step===6)renderReview();
   renderSummary();
 }
@@ -1647,7 +1697,7 @@ function renderSubs(){
   var chosen=SERVICES.filter(function(s){return state.services[s.id]});
   if(!chosen.length){$("#subWrap").innerHTML='<p class="notice">Bitte wählen Sie zuerst in Schritt 1 mindestens eine Dienstleistung.</p>';return}
   $("#subWrap").innerHTML=chosen.map(function(svc){
-    return '<h3 class="group" data-help="'+esc("Wählen Sie alle Arbeiten aus, die wir im Bereich "+svc.name+" übernehmen sollen. Mehrere Arbeiten sind gleichzeitig möglich – zu jeder stellen wir im nächsten Schritt eigene Fragen. Wenn Sie unsicher sind, wählen Sie «Sonstiges / Weiss nicht – bitte beraten».")+'" data-help-key="subs:'+svc.id+'">'+svc.icon+" "+esc(svc.name)+'</h3><div class="chips">'+
+    return '<h3 class="group" data-help="'+esc("Wählen Sie alle Arbeiten aus, die wir im Bereich "+svc.name+" übernehmen sollen. Mehrere Arbeiten sind gleichzeitig möglich – zu jeder stellen wir im nächsten Schritt eigene Fragen. Wenn Sie unsicher sind, wählen Sie «Sonstiges / Weiss nicht – bitte beraten».")+'" data-help-key="subs:'+svc.id+'">'+svc.icon+'<span>'+esc(svc.name)+'</span></h3><div class="chips">'+
       svc.subs.map(function(sub){
         var k=subKey(svc.id,sub.id),sel=state.subs[k];
         return '<button type="button" class="chip'+(sel?" sel":"")+'" data-sub="'+k+'" aria-pressed="'+!!sel+'">'+esc(sub.name)+'</button>';
@@ -1881,7 +1931,7 @@ function renderFiles(){
     var label=file.name+" ("+fmtMB(file.size)+
       (att.shrunk?", verkleinert von "+fmtMB(att.originalSize):"")+")";
     var remove=document.createElement("button");
-    remove.type="button";remove.className="file-remove";remove.textContent="✕ Entfernen";
+    remove.type="button";remove.className="file-remove";remove.textContent="Entfernen";
     remove.setAttribute("aria-label",file.name+" entfernen");
     remove.onclick=function(){
       if(att.url)URL.revokeObjectURL(att.url);
@@ -1896,12 +1946,12 @@ function renderFiles(){
       media.src=att.url;
       if(isVid){media.controls=true;media.muted=true;media.playsInline=true;media.preload="metadata"}
       else media.alt=file.name;
-      cap.textContent=(isVid?"🎬 ":"")+label;
+      cap.textContent=label;
       fig.appendChild(media);fig.appendChild(cap);fig.appendChild(remove);
       thumbs.appendChild(fig);
     }else{
       var div=document.createElement("div");div.className="fileline";
-      var span=document.createElement("span");span.textContent="📄 "+label;
+      var span=document.createElement("span");span.textContent=label;
       div.appendChild(span);div.appendChild(remove);list.appendChild(div);
     }
   });
@@ -1910,8 +1960,8 @@ function renderFiles(){
   total.classList.remove("hidden");
   total.classList.toggle("over",over);
   total.textContent=over?
-    "⚠ Anhänge total "+fmtMB(sum)+" – maximal 10 MB erlaubt. Bitte ein grosses Video entfernen oder es kürzer bzw. in tieferer Qualität aufnehmen. Bilder verkleinern wir bereits automatisch.":
-    "✓ Anhänge total: "+fmtMB(sum)+" von max. 10 MB ("+state.attachments.length+
+    "Anhänge total "+fmtMB(sum)+" – maximal 10 MB erlaubt. Bitte ein grosses Video entfernen oder es kürzer bzw. in tieferer Qualität aufnehmen. Bilder verkleinern wir bereits automatisch.":
+    "Anhänge total: "+fmtMB(sum)+" von max. 10 MB ("+state.attachments.length+
       (state.attachments.length===1?" Datei":" Dateien")+") – werden beim Absenden automatisch mitgesendet.";
   if(!over)showErr("#err5","");
 }
@@ -1987,7 +2037,7 @@ function renderSummary(){
     return "<div><span>"+esc(l.label)+"</span><span>"+esc(l.text.replace("Total ",""))+"</span></div>";
   }).join("")+"</div>":"")+
   '<p class="hint" style="margin-top:10px">'+(showPrice?
-    "Unverbindlicher Richtwert. Verbindlich ist unsere schriftliche Offerte nach Prüfung Ihrer Angaben, Bilder, Videos, Pläne oder Besichtigung.":
+    "Unverbindlicher Richtwert. Verbindlich ist unsere schriftliche Offerte nach Prüfung Ihrer Angaben, Bilder, Videos, Pläne oder Besichtigung. ProTec Facilities GmbH ist nicht MWST-pflichtig; die Preise verstehen sich ohne zusätzliche 8.1% MWST.":
     "Ihren unverbindlichen Preisrahmen sehen Sie am Schluss in Schritt 6.")+"</p>";
   var tl=totalLines();
   if(showPrice){
@@ -2007,35 +2057,39 @@ function erreichbarText(){
 function renderReview(){
   var items=selectedSubs();
   var rows=[];
-  rows.push(["Einsatzort",($("#plz").value+" "+$("#ort").value).trim()+" (Region Zürich)"]);
+  function addRow(k,v,sub){rows.push({k:k,v:v,sub:!!sub})}
+  addRow("Einsatzort",($("#plz").value+" "+$("#ort").value).trim()+" (Region Zürich)");
   items.forEach(function(item){
-    rows.push([item.svc.name+" – "+item.sub.name,priceText(priceOf(item))]);
+    addRow(item.svc.name+" – "+item.sub.name,priceText(priceOf(item)));
     answerLines(item).forEach(function(l){
-      var i=l.indexOf(": ");rows.push(["&nbsp;&nbsp;"+esc(l.slice(0,i)),esc(l.slice(i+2))]);
+      var i=l.indexOf(": ");
+      addRow(i>0?l.slice(0,i):l,i>0?l.slice(i+2):"",true);
     });
   });
-  if(objektartNoetig()&&state.single.objektart)rows.push(["Objektart",state.single.objektart]);
-  if(state.single.kundentyp)rows.push(["Kundentyp",state.single.kundentyp]);
-  if(state.single.wunschtermin)rows.push(["Wunschtermin",state.single.wunschtermin+(state.single.wunschtermin==="Konkretes Datum"&&$("#wunschdatum").value?" ("+$("#wunschdatum").value+")":"")]);
-  besichtigungLines().forEach(function(l){rows.push(["Besichtigung / Unterlagen",l])});
-  if(state.attachments.length)rows.push(["Bilder / Videos / Pläne (Anhang)",
+  if(objektartNoetig()&&state.single.objektart)addRow("Objektart",state.single.objektart);
+  if(state.single.kundentyp)addRow("Kundentyp",state.single.kundentyp);
+  if(state.single.wunschtermin)addRow("Wunschtermin",state.single.wunschtermin+(state.single.wunschtermin==="Konkretes Datum"&&$("#wunschdatum").value?" ("+$("#wunschdatum").value+")":""));
+  besichtigungLines().forEach(function(l){addRow("Besichtigung / Unterlagen",l)});
+  if(state.attachments.length)addRow("Bilder / Videos / Pläne (Anhang)",
     state.attachments.map(function(a){return a.file.name+" ("+fmtMB(a.file.size)+")"}).join(", ")+
-    " – total "+fmtMB(attachmentsTotal())+" von max. 10 MB"]);
+    " – total "+fmtMB(attachmentsTotal())+" von max. 10 MB");
   var erb=erreichbarText();
-  if(erb)rows.push(["Am besten erreichbar",erb]);
+  if(erb)addRow("Am besten erreichbar",erb);
   var tl=totalLines();
   var priceBox='<div class="final-price"><span>Ihr unverbindlicher Preisrahmen</span><strong>'+
     esc(tl.length?tl.map(function(l){return l.text}).join(" · "):"Preis nach Beratung")+"</strong>"+
-    "<small>Unverbindlicher Richtwert für die Region Zürich. Verbindlich ist unsere schriftliche Offerte nach Prüfung Ihrer Angaben, Bilder, Videos, Pläne oder Besichtigung.</small></div>";
+    "<small>Unverbindlicher Richtwert für die Region Zürich. Verbindlich ist unsere schriftliche Offerte nach Prüfung Ihrer Angaben, Bilder, Videos, Pläne oder Besichtigung.</small></div>"+
+    '<p class="mwst-note">ProTec Facilities GmbH ist nicht MWST-pflichtig. Die angegebenen Preise verstehen sich ohne zusätzliche 8.1% MWST.</p>';
   $("#review").innerHTML="<h3>Zusammenfassung Ihrer Anfrage</h3>"+priceBox+
-    rows.map(function(r){return '<div class="row"><span>'+r[0]+"</span><span>"+esc(r[1])+"</span></div>"}).join("")+
-    '<button type="button" class="editlink" id="editBtn">← Angaben bearbeiten</button>';
+    rows.map(function(r){return '<div class="row'+(r.sub?" sub":"")+'"><span>'+esc(r.k)+"</span><span>"+esc(r.v)+"</span></div>"}).join("")+
+    '<button type="button" class="editlink" id="editBtn">Angaben bearbeiten</button>';
   $("#editBtn").onclick=function(){goTo(1)};
 }
 
 /* Validierung & Absenden */
 function showErr(id,msg){var e=$(id);e.textContent=msg;e.classList.toggle("hidden",!msg);
-  if(msg)e.scrollIntoView({behavior:"smooth",block:"center"});return !msg}
+  if(msg){e.scrollIntoView({behavior:"smooth",block:"center"});e.setAttribute("tabindex","-1");try{e.focus({preventScroll:true})}catch(x){}}
+  return !msg}
 function validate(step){
   if(step===1){
     if(!SERVICES.some(function(s){return state.services[s.id]}))
@@ -2064,6 +2118,12 @@ function validate(step){
         if(f.type==="radio"&&!val)bad.push(item.sub.name+": "+f.label);
         if(f.type==="date"&&!val)bad.push(item.sub.name+": "+f.label);
       });
+    });
+    selectedSubs().forEach(function(item){
+      if(item.key!=="reinigung:storen")return;
+      var a=subAnswers(item.key);
+      if(!(v(a,"rollladen")||v(a,"lamellen")))
+        bad.push("Storenreinigung: Bitte mindestens eine Rollladen- oder Lamellenstore angeben");
     });
     if(bad.length)return showErr("#err3","Bitte noch ausfüllen: "+bad.join(" · "));
     return showErr("#err3","");
@@ -2118,6 +2178,7 @@ function summaryText(){
   });
   /* Preisrahmen nur einmal, als Total – nicht nochmals pro Arbeit. */
   L.push("Preisrahmen (unverbindlich): "+preisrahmenText());
+  L.push("Hinweis: ProTec Facilities GmbH ist nicht MWST-pflichtig. Preise ohne zusätzliche 8.1% MWST.");
   L.push("");
   if(state.single.wunschtermin)L.push("Wunschtermin: "+state.single.wunschtermin+($("#wunschdatum").value?" "+$("#wunschdatum").value:""));
   besichtigungLines().forEach(function(l){L.push(l)});
@@ -2214,7 +2275,21 @@ function structuredFields(){
     {day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})+" Uhr");
   return fields;
 }
+function newAuftragNr(){
+  var alphabet="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  var code="",i,bytes;
+  if(window.crypto&&crypto.getRandomValues){
+    bytes=new Uint8Array(6);crypto.getRandomValues(bytes);
+    for(i=0;i<6;i++)code+=alphabet[bytes[i]%alphabet.length];
+  }else{
+    for(i=0;i<6;i++)code+=alphabet[Math.floor(Math.random()*alphabet.length)];
+  }
+  var stamp=Date.now().toString(36).toUpperCase().slice(-3);
+  return "PF-"+new Date().getFullYear()+"-"+stamp+code;
+}
+var submitting=false;
 function submitViaFormSubmit(){
+  if(submitting)return false;
   var form=$("#fsForm");
   form.innerHTML="";
   function field(name,value,type){
@@ -2223,7 +2298,7 @@ function submitViaFormSubmit(){
     form.appendChild(input);return input;
   }
   var name=($("#vorname").value+" "+$("#nachname").value).trim();
-  var auftrag="PF-"+new Date().getFullYear()+"-"+(118+Math.floor(Math.random()*80));
+  var auftrag=newAuftragNr();
   window._auftrag=auftrag;
   var subject="Offertenanfrage: "+selectedSubs().map(function(i){return i.sub.name}).join(", ")+
     " – "+($("#plz").value+" "+$("#ort").value).trim()+
@@ -2269,17 +2344,28 @@ function submitViaFormSubmit(){
       "Bitte entfernen Sie die Dateien in Schritt 5 und senden Sie sie uns danach per E-Mail an info@protec-facilities.ch – oder rufen Sie uns an: 044 597 25 55.");
     return false;
   }
+  submitting=true;
   $("#nextBtn").disabled=true;$("#mobileNext").disabled=true;
   $("#nextBtn").textContent="Wird gesendet …";
   $("#mobileNext").textContent="Wird gesendet …";
   $("#sendNote").innerHTML="<strong>Ihre Anfrage wird gesendet …</strong> "+
     "Danach kommen Sie hierher zurück und erhalten eine Bestätigungs-Mail. Bitte das Fenster nicht schliessen.";
   var fd=new FormData(form);
-  fetch(form.action,{method:"POST",body:fd,mode:"no-cors"}).then(function(){
+  var ctrl=typeof AbortController!=="undefined"?new AbortController():null;
+  var timer=setTimeout(function(){if(ctrl)ctrl.abort()},30000);
+  var opts={method:"POST",body:fd,mode:"no-cors"};
+  if(ctrl)opts.signal=ctrl.signal;
+  fetch(form.action,opts).then(function(){
+    clearTimeout(timer);
     window.location.href=window.location.pathname+"?gesendet=1";
   }).catch(function(){
+    clearTimeout(timer);
+    submitting=false;
     $("#nextBtn").disabled=false;$("#mobileNext").disabled=false;
-    showErr("#err6","Senden hat nicht geklappt. Bitte nochmals versuchen oder uns anrufen: 044 597 25 55.");
+    $("#nextBtn").textContent="Unverbindliche Offerte anfordern";
+    $("#mobileNext").textContent="Offerte anfordern";
+    $("#sendNote").innerHTML="Beim Absenden wird Ihre Anfrage direkt an <strong>info@protec-facilities.ch</strong> gesendet – inklusive Ihrer Bilder, Videos oder Pläne als Anhang. Sie erhalten automatisch eine Bestätigungs-Mail an Ihre E-Mail-Adresse. Alternativ: <a href=\"tel:+41445972555\">044 597 25 55</a>.";
+    showErr("#err6","Senden hat nicht geklappt. Bitte Verbindung prüfen und nochmals versuchen oder uns anrufen: 044 597 25 55.");
   });
   return true;
 }
@@ -2298,7 +2384,7 @@ $("#backBtn").onclick=function(){goTo(Math.max(1,state.step-1))};
 $("#copyBtn").onclick=function(){
   var btn=this;
   if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(summaryText()).then(function(){btn.textContent="✓ Kopiert"});
+    navigator.clipboard.writeText(summaryText()).then(function(){btn.textContent="Kopiert"});
   }else btn.textContent="Kopieren nicht möglich";
 };
 $("#downloadBtn").onclick=function(){
@@ -2306,36 +2392,6 @@ $("#downloadBtn").onclick=function(){
   var a=document.createElement("a");a.href=URL.createObjectURL(blob);
   a.download="Offertenanfrage-ProTec.txt";a.click();URL.revokeObjectURL(a.href);
 };
-
-$("#sources").innerHTML="<strong>Preisbasis (Stand Dezember 2026):</strong> Jeder Preisrahmen wurde einzeln aus publizierten Marktpreisen der Region Zürich bzw. der Schweiz für die jeweilige Arbeit abgeleitet. "+
- "<br><strong>Reinigung:</strong> "+
- '<a href="https://cahuu.ch/umzugsreinigung-kosten-schweiz/" target="_blank" rel="noopener">Umzugsreinigung (Studie, 34 Preisquellen)</a>, '+
- '<a href="https://autonomia-kooperative.ch/dienstleistungen" target="_blank" rel="noopener">Unterhaltsreinigung Kanton Zürich</a>, '+
- '<a href="https://cleanreinigung.ch/preise/" target="_blank" rel="noopener">Grund-, Büro-, Fenster- und Storenreinigung (Preisliste)</a>, '+
- '<a href="https://www.ofri.ch/kosten/storen-reinigen" target="_blank" rel="noopener">Storenreinigung Kosten pro Stück (Ofri Ratgeber)</a>, '+
- '<a href="https://reinigungspro.ch/lamellenstoren-reinigen/" target="_blank" rel="noopener">Lamellenstoren und Rollladen pro Stück (Preisliste)</a>, '+
- '<a href="https://feex.ch/prix/nettoyage" target="_blank" rel="noopener">Reinigungspreise Schweiz (Markterhebung)</a>, '+
- '<a href="https://www.swissofferten.ch/en/blog/office-cleaning-switzerland-business-guide" target="_blank" rel="noopener">Büroreinigung</a>, '+
- '<a href="https://www.switchair.ch/nettoyage-vitres-geneve" target="_blank" rel="noopener">Fensterreinigung pro Fenster</a>, '+
- '<a href="https://www.local.ch/de/c/wg/wohnen/putzen-reinigung/graffiti-entfernen-tipps" target="_blank" rel="noopener">Graffitientfernung</a>. '+
- "<br><strong>Hauswartung:</strong> "+
- '<a href="https://ch.batmat.io/fr/devis/conciergerie-immeuble" target="_blank" rel="noopener">Liegenschaftsbetreuung pro Wohnung</a>, '+
- '<a href="https://offer10.ch/en/guides/stairwell-cleaning-cost-switzerland" target="_blank" rel="noopener">Treppenhausreinigung</a>, '+
- '<a href="https://offer10.ch/en/guides/snow-clearing-switzerland" target="_blank" rel="noopener">Winterdienst</a>, '+
- '<a href="https://www.alltech.ch/post/heizungswartung-lohnt-sie-sich-wirklich-eine-rechnung-f%C3%BCr-schweizer-hauseigent%C3%BCmer" target="_blank" rel="noopener">Heizungswartung</a>, '+
- '<a href="https://www.hev-winterthur.ch/dienstleistungen/wohnungsabnahme/" target="_blank" rel="noopener">Wohnungsabnahme</a>, '+
- '<a href="https://www.dzgartenbau.ch/wp-content/uploads/2022/11/2022-11-07_flyer_SPIELPLATZ_Web.pdf" target="_blank" rel="noopener">Spielplatzkontrolle</a>, '+
- '<a href="https://schweizseiten.com/ratgeber/handwerker-kosten-schweiz-stundenansaetze" target="_blank" rel="noopener">Handwerker-Stundensätze</a>. '+
- "<br><strong>Gartenpflege:</strong> "+
- '<a href="https://www.houzy.ch/post/kosten-garten" target="_blank" rel="noopener">Gärtner, Rasen, Hecke, Baum, Garten-Abo</a>, '+
- '<a href="https://offer10.ch/en/guides/garden-maintenance-switzerland" target="_blank" rel="noopener">Gartenunterhalt Schweiz</a>, '+
- '<a href="https://www.plantworks.ch/en/ratgeber/wer-giesst-bueropflanzen" target="_blank" rel="noopener">Innenbegrünung Zürich</a>. '+
- "<br><strong>Maler und Gipser:</strong> "+
- '<a href="https://www.houzy.ch/post/kosten-maler" target="_blank" rel="noopener">Malerpreise Schweiz (Wand, Fassade, Türen, Tapete)</a>, '+
- '<a href="https://feex.ch/prix/peintre/gypserie" target="_blank" rel="noopener">Gipser-/Spachtelarbeiten</a>, '+
- '<a href="https://feex.ch/prix/peintre/facade" target="_blank" rel="noopener">Fassadenanstrich und Gerüst</a>. '+
- "Alle Angaben unverbindlich; Entsorgungsgebühren, Gerüst und Material sind nur inbegriffen, wo es in der Offerte steht. "+
- "Die automatische Zuordnung von Postleitzahl und Ort (in beide Richtungen) stammt aus dem Amtlichen Ortschaftenverzeichnis mit Postleitzahl und Perimeter von swisstopo und kann jederzeit von Hand angepasst werden.";
 
 try{var _dl=new URLSearchParams(window.location.search).get('dienstleistung');if(_dl&&SERVICES.some(function(x){return x.id===_dl})){state.services[_dl]=true;state.step=2;state.preselected=true;}}catch(e){}
 enhanceHelp(document);
@@ -2352,8 +2408,11 @@ if(/[?&]gesendet=1(?:&|$)/.test(window.location.search)){
 </style>
 <script>
 (function(){
-  var embedded=false;
-  try{ embedded = window.self!==window.top; }catch(e){ embedded=true; }
+  var embedded=document.documentElement.classList.contains("embedded");
+  if(!embedded){
+    try{ embedded = window.self!==window.top; }catch(e){ embedded=true; }
+    try{ if(new URLSearchParams(window.location.search).get("embed")==="1") embedded=true; }catch(e){}
+  }
   if(!embedded) return;
   document.documentElement.classList.add("embedded");
   document.body.classList.add("embedded");
