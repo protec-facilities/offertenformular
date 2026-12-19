@@ -1620,7 +1620,12 @@ function renderNav(){
   if(state.step===6)renderReview();
   renderSummary();
 }
-function goTo(s){state.step=s;syncConditional();renderNav();window.scrollTo({top:0,behavior:"smooth"})}
+function notifyParentScrollTop(){
+  if(window.parent&&window.parent!==window){
+    try{window.parent.postMessage({type:"protecFormScrollTop"},"*")}catch(e){}
+  }
+}
+function goTo(s){state.step=s;syncConditional();renderNav();window.scrollTo({top:0,behavior:"smooth"});notifyParentScrollTop()}
 
 /* Schritt 1 */
 function renderServices(){
@@ -2402,6 +2407,7 @@ renderServices();renderSubs();renderDetails();renderGeneric();syncConditional();
 if(/[?&]gesendet=1(?:&|$)/.test(window.location.search)){
   $("#sentBanner").classList.remove("hidden");
   window.scrollTo({top:0});
+  notifyParentScrollTop();
 }
 </script>
 <style>
@@ -2424,6 +2430,7 @@ if(/[?&]gesendet=1(?:&|$)/.test(window.location.search)){
     if(h&&h!==lastH){ lastH=h;
       try{ window.parent.postMessage({type:"protecFormHeight",height:h},"https://www.protec-facilities.ch"); }catch(e){}
       try{ window.parent.postMessage({type:"protecFormHeight",height:h},"https://protec-facilities.ch"); }catch(e){}
+      try{ window.parent.postMessage({type:"protecFormHeight",height:h},"*"); }catch(e){}
     }
   }
   window.addEventListener("load",sendHeight);
